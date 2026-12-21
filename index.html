@@ -357,12 +357,11 @@
       const mailUrl = `mailto:${state.email}?subject=New Order - ${order.id}&body=${encodeURIComponent(textMessage)}`;
 
       msg.style.color = "#4ade80";
-      msg.textContent = "अर्डर प्राप्त भयो! अब व्हाट्सएप र जिमेल खुल्दैछ...";
+      msg.textContent = "अर्डर पक्का भयो! व्हाट्सएप र इमेल खोलिँदैछ...";
 
-      setTimeout(() => {
-        window.open(waUrl, '_blank');
-        window.open(mailUrl, '_blank');
-      }, 1000);
+      // Directly open without timeout
+      window.open(waUrl, '_blank');
+      window.open(mailUrl, '_blank');
     }
 
     function openAdmin() {
