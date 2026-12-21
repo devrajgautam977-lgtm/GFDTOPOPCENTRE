@@ -39,16 +39,6 @@
       background: var(--card); border: 1px solid var(--border);
       border-radius: 14px; padding: 18px; margin-bottom: 14px;
     }
-    .info-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px; margin-bottom: 14px;
-    }
-    .info-box {
-      background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border);
-      padding: 12px; border-radius: 12px; text-align: center;
-    }
-    .info-box .label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; margin-bottom: 4px; }
-    .info-box .value { font-weight: 700; font-size: 0.95rem; color: var(--text); }
     .warning-card {
       background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.4);
       color: #fca5a5; padding: 12px 16px; border-radius: 12px; font-size: 0.88rem;
@@ -115,6 +105,12 @@
     .status-rejected { background: #dc2626; color: #fff; }
     .order-screenshot { margin: 10px 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; max-height: 250px; background: #1e293b; text-align: center; }
     .order-screenshot img { max-width: 100%; max-height: 250px; object-fit: contain; display: block; margin: 0 auto; }
+    .footer-support {
+      font-size: 0.82rem; color: var(--muted); text-align: center;
+      margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--border);
+    }
+    .footer-support a { color: var(--text); text-decoration: none; font-weight: 600; }
+    .footer-support a:hover { color: var(--accent); }
   </style>
 </head>
 <body>
@@ -123,34 +119,6 @@
       <h1>🔥 Free Fire Top-Up</h1>
       <button class="btn btn-admin" onclick="openAdmin()">⚙️ Admin</button>
     </header>
-
-    <!-- Support and Operational Info Bar -->
-    <div class="info-grid">
-      <div class="info-box">
-        <div class="label">Customer Care</div>
-        <div class="value">9749334402</div>
-      </div>
-      <div class="info-box">
-        <div class="label">Working Hours</div>
-        <div class="value">07:00 AM - 11:00 PM</div>
-      </div>
-      <div class="info-box">
-        <div class="label">Delivery Time</div>
-        <div class="value">5 - 10 Minutes</div>
-      </div>
-      <div class="info-box">
-        <div class="label">Customer Service</div>
-        <a href="https://wa.me/9779749334402" class="btn btn-esewa" style="padding: 6px 12px; font-size: 0.85rem; margin-top: 4px;">WhatsApp Chat</a>
-      </div>
-      <div class="info-box">
-        <div class="label">Active Users</div>
-        <div class="value">10,000+ Happy Users</div>
-      </div>
-      <div class="info-box">
-        <div class="label">Platform Rating</div>
-        <div class="value">⭐⭐⭐⭐⭐ (4.9/5)</div>
-      </div>
-    </div>
 
     <div class="card">
       <label for="uid">Free Fire Player UID</label>
@@ -184,13 +152,18 @@
         <img id="screenshotPreview" alt="Screenshot" />
       </div>
 
-      <!-- Warning Note positioned directly below the screenshot box -->
       <div class="warning-card">
         ⚠️ रिमार्क वा विवरणमा केही गलत भएमा डाइमण्ड नआउन नि सक्छ, त्यसमा हामी जिम्मेवार हुँदैनौँ।
       </div>
 
       <button class="btn btn-primary" onclick="submitOrder()">अर्डर पक्का गर्नुहोस्</button>
       <div class="msg" id="orderMsg"></div>
+    </div>
+
+    <div class="footer-support">
+      <div>ग्राहक सेवा हेल्पलाइन: <a href="tel:9749334402">9749334402</a> &bull; WhatsApp: <a href="https://wa.me/9779749334402" target="_blank">9749334402</a></div>
+      <div style="margin-top:4px;">इमेल: <a href="mailto:devrajgautam977@gmail.com">devrajgautam977@gmail.com</a> &bull; काम गर्ने समय: बिहान ७:०० देखि राती ११:०० बजेसम्म</div>
+      <div style="margin-top:4px; color: var(--accent);">डेलिभरी समय: ५ देखि १० मिनेट &bull; १०,०००+ सन्तुष्ट प्रयोगकर्ताहरू &bull; रेटिङ: ⭐⭐⭐⭐⭐ (4.9/5)</div>
     </div>
   </div>
 
@@ -372,7 +345,6 @@
       orders.unshift(order);
       localStorage.setItem("ff_topup_orders", JSON.stringify(orders));
 
-      // Construct message
       const textMessage = `*NEW FREE FIRE TOP-UP ORDER*\n` +
                           `Order ID: ${order.id}\n` +
                           `Player UID: ${order.uid}\n` +
@@ -382,7 +354,6 @@
                           `Status: Pending\n\n` +
                           `Please verify the attached screenshot.`;
 
-      // Redirect triggers
       const waUrl = `https://wa.me/977${state.whatsapp}?text=${encodeURIComponent(textMessage)}`;
       const mailUrl = `mailto:${state.email}?subject=New Order - ${order.id}&body=${encodeURIComponent(textMessage)}`;
 
@@ -396,7 +367,7 @@
     }
 
     function openAdmin() {
-      document.getElementById("adminModal").classList.add.add("open");
+      document.getElementById("adminModal").classList.add("open");
       document.getElementById("pinStep").style.display = "block";
       document.getElementById("settingsStep").style.display = "none";
       document.getElementById("pinInput").value = "";
@@ -508,17 +479,4 @@
           render();
           closeAdmin();
           alert("Settings Saved!");
-        };
-        reader.readAsDataURL(file);
-      } else {
-        localStorage.setItem("ff_topup_data", JSON.stringify(state));
-        render();
-        closeAdmin();
-        alert("Settings Saved!");
-      }
-    }
-
-    render();
-  </script>
-</body>
-</html>
+       
