@@ -197,7 +197,7 @@
     <div class="modal-content">
       <h3 style="margin-top:0;">⚙️ Admin / Settings</h3>
       <div id="pinStep">
-        <label>Admin PIN (सुरुवाती: *****)</label>
+        <label>Admin PIN (सुरुवाती: 1234)</label>
         <input type="password" id="pinInput" placeholder="PIN हाल्नुहोस्" />
         <button class="btn btn-admin" style="width:100%;" onclick="verifyPin()">खोल्नुहोस्</button>
       </div>
@@ -337,7 +337,7 @@
           fb.textContent = "";
         }, 2000);
       } catch (e) {
-        fb.textContent
+        fb.textContent = "कपि गर्न सकिएन, म्यानुअली कपि गर्नुहोस्।";
       }
     }
 
@@ -628,7 +628,7 @@
       } else {
         localStorage.setItem("ff_topup_data", JSON.stringify(state));
         render();
-        alert("!");
+        alert("सेटिङ सेभ भयो!");
       }
     }
 
