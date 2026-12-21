@@ -477,4 +477,26 @@
         price: Number(prices[i].value) || 0
       }));
 
-      const file = do
+      const file = document.getElementById("qrUpload").files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.qrImage = reader.result;
+          localStorage.setItem("ff_topup_data", JSON.stringify(state));
+          render();
+          closeAdmin();
+          alert("Settings Saved!");
+        };
+        reader.readAsDataURL(file);
+      } else {
+        localStorage.setItem("ff_topup_data", JSON.stringify(state));
+        render();
+        closeAdmin();
+        alert("Settings Saved!");
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
