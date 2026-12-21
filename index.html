@@ -120,44 +120,59 @@
       </div>
     </header>
 
-    <div class="card">
-      <label for="uid">Free Fire Player UID</label>
-      <input type="text" id="uid" placeholder="उदाहरण: 1234567890" />
-
-      <label for="ign">Free Fire IGN (In-Game Name)</label>
-      <input type="text" id="ign" placeholder="उदाहरण: GamerKing" />
-
-      <label>डाइमण्ड प्याकेज छान्नुहोस्</label>
-      <div class="grid" id="pkgGrid"></div>
+    <div class="tabs">
+      <button class="tab-btn active" id="tabTopupBtn" onclick="switchView('topup')">Top Up</button>
+      <button class="tab-btn" id="tabOrdersBtn" onclick="switchView('orders')">My Orders</button>
     </div>
 
-    <div class="card">
-      <h3 style="margin-top:0;">eSewa भुक्तानी विवरण</h3>
-      <div class="qr-box">
-        <img id="qrPreview" alt="eSewa QR" />
-        <div id="accNameDisplay" style="color:var(--muted); margin-bottom:8px; font-size:0.95rem;"></div>
-        <div class="copy-row">
-          <span class="esewa-id" id="esewaIdDisplay"></span>
-          <button type="button" class="btn-copy" id="copyBtn" onclick="copyEsewaId()">Copy</button>
+    <div id="topupView">
+      <div class="card">
+        <label for="uid">Free Fire Player UID</label>
+        <input type="text" id="uid" placeholder="उदाहरण: 1234567890" />
+
+        <label for="ign">Free Fire IGN (In-Game Name)</label>
+        <input type="text" id="ign" placeholder="उदाहरण: GamerKing" />
+
+        <label>डाइमण्ड प्याकेज छान्नुहोस्</label>
+        <div class="grid" id="pkgGrid"></div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">eSewa भुक्तानी विवरण</h3>
+        <div class="qr-box">
+          <img id="qrPreview" alt="eSewa QR" />
+          <div id="accNameDisplay" style="color:var(--muted); margin-bottom:8px; font-size:0.95rem;"></div>
+          <div class="copy-row">
+            <span class="esewa-id" id="esewaIdDisplay"></span>
+            <button type="button" class="btn-copy" id="copyBtn" onclick="copyEsewaId()">Copy</button>
+          </div>
+          <div id="copyFeedback" style="font-size:0.85rem; color:#4ade80; margin-top:8px; min-height:1.2em;"></div>
         </div>
-        <div id="copyFeedback" style="font-size:0.85rem; color:#4ade80; margin-top:8px; min-height:1.2em;"></div>
+
+        <label for="txnId" style="margin-top:16px;">eSewa Transaction ID</label>
+        <input type="text" id="txnId" placeholder="भुक्तानी गरेपछिको कोड लेख्नुहोस्" />
+
+        <label style="margin-top:14px;">पेमेन्ट स्क्रिनसट अपलोड गर्नुहोस्</label>
+        <input type="file" id="screenshotInput" accept="image/*" onchange="previewScreenshot(this)" />
+        <div class="preview-box" id="screenshotBox">
+          <img id="screenshotPreview" alt="Screenshot" />
+        </div>
+
+        <div class="warning-card">
+          ⚠️ रिमार्क वा विवरणमा केही गलत भएमा डाइमण्ड नआउन नि सक्छ, त्यसमा हामी जिम्मेवार हुँदैनौँ।
+        </div>
+
+        <button class="btn btn-primary" onclick="submitOrder()">अर्डर पक्का गर्नुहोस्</button>
+        <div class="msg" id="orderMsg"></div>
       </div>
+    </div>
 
-      <label for="txnId" style="margin-top:16px;">eSewa Transaction ID</label>
-      <input type="text" id="txnId" placeholder="भुक्तानी गरेपछिको कोड लेख्नुहोस्" />
-
-      <label style="margin-top:14px;">पेमेन्ट स्क्रिनसट अपलोड गर्नुहोस्</label>
-      <input type="file" id="screenshotInput" accept="image/*" onchange="previewScreenshot(this)" />
-      <div class="preview-box" id="screenshotBox">
-        <img id="screenshotPreview" alt="Screenshot" />
+    <div id="ordersView" style="display:none;">
+      <div class="card">
+        <h3 style="margin-top:0;">📋 मेरा अर्डरहरू</h3>
+        <input type="text" id="orderSearch" placeholder="UID वा अर्डर नम्बरले खोज्नुहोस्..." oninput="renderUserOrders()" />
+        <div id="userOrdersList"></div>
       </div>
-
-      <div class="warning-card">
-        ⚠️ रिमार्क वा विवरणमा केही गलत भएमा डाइमण्ड नआउन नि सक्छ, त्यसमा हामी जिम्मेवार हुँदैनौँ।
-      </div>
-
-      <button class="btn btn-primary" onclick="submitOrder()">अर्डर पक्का गर्नुहोस्</button>
-      <div class="msg" id="orderMsg"></div>
     </div>
 
     <div class="footer-note">
@@ -171,7 +186,7 @@
     <div class="modal-content">
       <h3 style="margin-top:0;">⚙️ Admin / Settings</h3>
       <div id="pinStep">
-        <label>Admin PIN (सुरुवाती: *****)</label>
+        <label>Admin PIN (सुरुवाती: 1234)</label>
         <input type="password" id="pinInput" placeholder="PIN हाल्नुहोस्" />
         <button class="btn btn-admin" style="width:100%;" onclick="verifyPin()">खोल्नुहोस्</button>
       </div>
@@ -235,6 +250,14 @@
     let orders = JSON.parse(localStorage.getItem("ff_topup_orders")) || [];
     let selectedPkg = 0;
     let screenshotDataUrl = "";
+
+    function switchView(tab) {
+      document.getElementById("topupView").style.display = tab === 'topup' ? 'block' : 'none';
+      document.getElementById("ordersView").style.display = tab === 'orders' ? 'block' : 'none';
+      document.getElementById("tabTopupBtn").classList.toggle('active', tab === 'topup');
+      document.getElementById("tabOrdersBtn").classList.toggle('active', tab === 'orders');
+      if (tab === 'orders') renderUserOrders();
+    }
 
     function render() {
       const grid = document.getElementById("pkgGrid");
@@ -361,6 +384,38 @@
 
       window.open(waUrl, '_blank');
       window.open(mailUrl, '_blank');
+      render();
+    }
+
+    function renderUserOrders() {
+      const list = document.getElementById("userOrdersList");
+      const filter = document.getElementById("orderSearch").value.toLowerCase();
+      
+      const filtered = orders.filter(o => 
+        o.id.toLowerCase().includes(filter) || 
+        o.uid.toLowerCase().includes(filter)
+      );
+
+      if (filtered.length === 0) {
+        list.innerHTML = "<p style='color:var(--muted); text-align:center; padding:16px;'>कुनै अर्डर भेटिएन।</p>";
+        return;
+      }
+
+      list.innerHTML = filtered.map(o => `
+        <div class="order-item">
+          <div class="order-meta">
+            <span>${o.id} | ${o.date}</span>
+            <span class="status-badge status-${o.status}">${o.status}</span>
+          </div>
+          <div><strong>UID:</strong> ${o.uid} | <strong>IGN:</strong> ${o.ign}</div>
+          <div><strong>Package:</strong> ${o.packageName} (Rs. ${o.packagePrice})</div>
+          ${o.screenshot ? `
+            <div class="order-screenshot">
+              <img src="${o.screenshot}" alt="Payment Screenshot" />
+            </div>` : ''
+          }
+        </div>
+      `).join("");
     }
 
     function openAdmin() {
@@ -433,6 +488,7 @@
       orders = orders.map(o => o.id === orderId ? {...o, status: status} : o);
       localStorage.setItem("ff_topup_orders", JSON.stringify(orders));
       renderAdminOrders();
+      renderUserOrders();
     }
 
     function deleteOrder(orderId) {
@@ -440,6 +496,7 @@
         orders = orders.filter(o => o.id !== orderId);
         localStorage.setItem("ff_topup_orders", JSON.stringify(orders));
         renderAdminOrders();
+        renderUserOrders();
       }
     }
 
@@ -477,23 +534,10 @@
         price: Number(prices[i].value) || 0
       }));
 
-      const file = document.getElementById("qrUpload").files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = () => {
-          state.qrImage = reader.result;
-          localStorage.setItem("ff_topup_data", JSON.stringify(state));
-          render();
-          closeAdmin();
-          alert("Settings Saved!");
-        };
-        reader.readAsDataURL(file);
-      } else {
-        localStorage.setItem("ff_topup_data", JSON.stringify(state));
-        render();
-        closeAdmin();
-        alert("Settings Saved!");
-      }
+      localStorage.setItem("ff_topup_data", JSON.stringify(state));
+      render();
+      closeAdmin();
+      alert("सेटिङ सुरक्षित गरियो!");
     }
 
     render();
