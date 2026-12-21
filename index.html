@@ -116,7 +116,6 @@
       <h1>🔥 GFD Top Up Center</h1>
       <div style="display: flex; gap: 8px;">
         <a href="https://wa.me/9779749334402" target="_blank" class="btn btn-info">📞 Support</a>
-      <button class="btn btn-myorder"onceclick="openMyorder()">my order</button>
         <button class="btn btn-admin" onclick="openAdmin()">⚙️ Admin</button>
       </div>
     </header>
@@ -172,7 +171,7 @@
     <div class="modal-content">
       <h3 style="margin-top:0;">⚙️ Admin / Settings</h3>
       <div id="pinStep">
-        <label>Admin PIN (सुरुवाती: 1234)</label>
+        <label>Admin PIN (सुरुवाती: *****)</label>
         <input type="password" id="pinInput" placeholder="PIN हाल्नुहोस्" />
         <button class="btn btn-admin" style="width:100%;" onclick="verifyPin()">खोल्नुहोस्</button>
       </div>
@@ -478,4 +477,26 @@
         price: Number(prices[i].value) || 0
       }));
 
-      const file = do
+      const file = document.getElementById("qrUpload").files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.qrImage = reader.result;
+          localStorage.setItem("ff_topup_data", JSON.stringify(state));
+          render();
+          closeAdmin();
+          alert("Settings Saved!");
+        };
+        reader.readAsDataURL(file);
+      } else {
+        localStorage.setItem("ff_topup_data", JSON.stringify(state));
+        render();
+        closeAdmin();
+        alert("Settings Saved!");
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
