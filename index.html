@@ -1,10 +1,10 @@
-<!DOCTYPE html>
-<html lang="ne">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GFD Top Up Center - Free Fire Diamond</title>
-  <style>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ne"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;GFD Top Up Center - Free Fire Diamond&lt;/title&gt;
+  &lt;style&gt;
     :root {
       --bg: #0f172a;
       --card: #1e293b;
@@ -108,112 +108,112 @@
     .footer-note {
       font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 18px; line-height: 1.6;
     }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <h1>🔥 GFD Top Up Center</h1>
-      <div style="display: flex; gap: 8px;">
-        <a href="https://wa.me/9779749334402" target="_blank" class="btn btn-info">📞 Support</a>
-        <button class="btn btn-admin" onclick="openAdmin()">⚙️ Admin</button>
-      </div>
-    </header>
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="container"&gt;
+    &lt;header&gt;
+      &lt;h1&gt;🔥 GFD Top Up Center&lt;/h1&gt;
+      &lt;div style="display:flex; gap:8px; align-items:center;"&gt;
+        &lt;a href="https://wa.me/9779749334402" target="_blank" class="btn btn-info"&gt;📞 Support&lt;/a&gt;
+        &lt;button class="btn btn-admin" onclick="openAdmin()"&gt;⚙️ Admin&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
 
-    <div class="card">
-      <label for="uid">Free Fire Player UID</label>
-      <input type="text" id="uid" placeholder="उदाहरण: 1234567890" />
+    &lt;div class="card"&gt;
+      &lt;label for="uid"&gt;Free Fire Player UID&lt;/label&gt;
+      &lt;input type="text" id="uid" placeholder="उदाहरण: 1234567890" /&gt;
 
-      <label for="ign">Free Fire IGN (In-Game Name)</label>
-      <input type="text" id="ign" placeholder="उदाहरण: GamerKing" />
+      &lt;label for="ign"&gt;Free Fire IGN (In-Game Name)&lt;/label&gt;
+      &lt;input type="text" id="ign" placeholder="उदाहरण: GamerKing" /&gt;
 
-      <label>डाइमण्ड प्याकेज छान्नुहोस्</label>
-      <div class="grid" id="pkgGrid"></div>
-    </div>
+      &lt;label&gt;डाइमण्ड प्याकेज छान्नुहोस्&lt;/label&gt;
+      &lt;div class="grid" id="pkgGrid"&gt;&lt;/div&gt;
+    &lt;/div&gt;
 
-    <div class="card">
-      <h3 style="margin-top:0;">eSewa भुक्तानी विवरण</h3>
-      <div class="qr-box">
-        <img id="qrPreview" alt="eSewa QR" />
-        <div id="accNameDisplay" style="color:var(--muted); margin-bottom:8px; font-size:0.95rem;"></div>
-        <div class="copy-row">
-          <span class="esewa-id" id="esewaIdDisplay"></span>
-          <button type="button" class="btn-copy" id="copyBtn" onclick="copyEsewaId()">Copy</button>
-        </div>
-        <div id="copyFeedback" style="font-size:0.85rem; color:#4ade80; margin-top:8px; min-height:1.2em;"></div>
-      </div>
+    &lt;div class="card"&gt;
+      &lt;h3 style="margin-top:0;"&gt;eSewa भुक्तानी विवरण&lt;/h3&gt;
+      &lt;div class="qr-box"&gt;
+        &lt;img id="qrPreview" alt="eSewa QR" style="display:none;" /&gt;
+        &lt;div id="accNameDisplay" style="font-size:0.9rem; color:var(--muted); margin-bottom:4px;"&gt;&lt;/div&gt;
+        &lt;div class="copy-row"&gt;
+          &lt;span class="esewa-id" id="esewaIdDisplay"&gt;&lt;/span&gt;
+          &lt;button type="button" class="btn-copy" id="copyBtn" onclick="copyEsewaId()"&gt;Copy&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div id="copyFeedback" style="font-size:0.82rem; color:#4ade80; margin-top:6px;"&gt;&lt;/div&gt;
+      &lt;/div&gt;
 
-      <label for="txnId" style="margin-top:16px;">eSewa Transaction ID</label>
-      <input type="text" id="txnId" placeholder="भुक्तानी गरेपछिको कोड लेख्नुहोस्" />
+      &lt;label for="txnId" style="margin-top:16px;"&gt;eSewa Transaction ID&lt;/label&gt;
+      &lt;input type="text" id="txnId" placeholder="भुक्तानी गरेपछिको कोड लेख्नुहोस्" /&gt;
 
-      <label style="margin-top:14px;">पेमेन्ट स्क्रिनसट अपलोड गर्नुहोस्</label>
-      <input type="file" id="screenshotInput" accept="image/*" onchange="previewScreenshot(this)" />
-      <div class="preview-box" id="screenshotBox">
-        <img id="screenshotPreview" alt="Screenshot" />
-      </div>
+      &lt;label style="margin-top:14px;"&gt;पेमेन्ट स्क्रिनसट अपलोड गर्नुहोस्&lt;/label&gt;
+      &lt;input type="file" id="screenshotInput" accept="image/*" onchange="previewScreenshot(this)" /&gt;
+      &lt;div class="preview-box" id="screenshotBox"&gt;
+        &lt;img id="screenshotPreview" alt="Screenshot" /&gt;
+      &lt;/div&gt;
 
-      <div class="warning-card">
+      &lt;div class="warning-card" style="margin-top:14px;"&gt;
         ⚠️ रिमार्क वा विवरणमा केही गलत भएमा डाइमण्ड नआउन नि सक्छ, त्यसमा हामी जिम्मेवार हुँदैनौँ।
-      </div>
+      &lt;/div&gt;
 
-      <button class="btn btn-primary" onclick="submitOrder()">अर्डर पक्का गर्नुहोस्</button>
-      <div class="msg" id="orderMsg"></div>
-    </div>
+      &lt;button class="btn btn-primary" onclick="submitOrder()"&gt;अर्डर पक्का गर्नुहोस्&lt;/button&gt;
+      &lt;div id="orderMsg" class="msg"&gt;&lt;/div&gt;
+    &lt;/div&gt;
 
-    <div class="footer-note">
-      ग्राहक सेवा हेल्पलाइन: <strong>9749334402</strong> &bull; WhatsApp: <strong>9749334402</strong> &bull; इमेल: <strong>devrajgautam977@gmail.com</strong><br />
-      काम गर्ने समय: <strong>बिहान ७:०० देखि राती ११:०० बजेसम्म</strong> &bull; डेलिभरी समय: <strong>५ देखि १० मिनेट</strong>
-    </div>
-  </div>
+    &lt;div class="footer-note"&gt;
+      ग्राहक सेवा हेल्पलाइन: &lt;strong&gt;9749334402&lt;/strong&gt; • WhatsApp: &lt;strong&gt;9749334402&lt;/strong&gt; • इमेल: &lt;strong&gt;devrajgautam977@gmail.com&lt;/strong&gt;&lt;br /&gt;
+      काम गर्ने समय: &lt;strong&gt;बिहान ७:०० देखि राती ११:०० बजेसम्म&lt;/strong&gt; • डेलिभरी समय: &lt;strong&gt;५ देखि १० मिनेट&lt;/strong&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
 
-  <!-- Admin Modal -->
-  <div class="modal" id="adminModal">
-    <div class="modal-content">
-      <h3 style="margin-top:0;">⚙️ Admin / Settings</h3>
-      <div id="pinStep">
-        <label>Admin PIN (सुरुवाती: 1234)</label>
-        <input type="password" id="pinInput" placeholder="PIN हाल्नुहोस्" />
-        <button class="btn btn-admin" style="width:100%;" onclick="verifyPin()">खोल्नुहोस्</button>
-      </div>
+  &lt;!-- Admin Modal --&gt;
+  &lt;div class="modal" id="adminModal"&gt;
+    &lt;div class="modal-content"&gt;
+      &lt;h3 style="margin-top:0;"&gt;⚙️ Admin / Settings&lt;/h3&gt;
+      &lt;div id="pinStep"&gt;
+        &lt;label&gt;Admin PIN (सुरुवाती: 1234)&lt;/label&gt;
+        &lt;input type="password" id="pinInput" placeholder="PIN हाल्नुहोस्" /&gt;
+        &lt;button class="btn btn-admin" style="width:100%;" onclick="verifyPin()"&gt;खोल्नुहोस्&lt;/button&gt;
+      &lt;/div&gt;
 
-      <div id="settingsStep" style="display:none;">
-        <div class="tabs">
-          <button class="tab-btn active" onclick="switchAdminTab('orders')">Orders</button>
-          <button class="tab-btn" onclick="switchAdminTab('settings')">Settings</button>
-        </div>
+      &lt;div id="settingsStep" style="display:none;"&gt;
+        &lt;div class="tabs"&gt;
+          &lt;button class="tab-btn active" onclick="switchAdminTab('orders')"&gt;Orders&lt;/button&gt;
+          &lt;button class="tab-btn" onclick="switchAdminTab('settings')"&gt;Settings&lt;/button&gt;
+        &lt;/div&gt;
 
-        <div id="adminOrdersTab">
-          <h4 style="margin-top:0;">Manage Orders</h4>
-          <div id="ordersList"></div>
-        </div>
+        &lt;div id="ordersTab"&gt;
+          &lt;h4 style="margin-top:0;"&gt;Manage Orders&lt;/h4&gt;
+          &lt;div id="ordersList"&gt;&lt;/div&gt;
+        &lt;/div&gt;
 
-        <div id="adminSettingsTab" style="display:none;">
-          <h4 style="margin-top:0;">Website Configuration</h4>
-          <label>eSewa QR फोटो अपलोड</label>
-          <input type="file" id="qrUpload" accept="image/*" style="margin-bottom:12px;" />
+        &lt;div id="settingsTab" style="display:none;"&gt;
+          &lt;h4 style="margin-top:0;"&gt;Website Configuration&lt;/h4&gt;
+          &lt;label&gt;eSewa QR फोटो अपलोड&lt;/label&gt;
+          &lt;input type="file" id="qrUpload" accept="image/*" style="margin-bottom:12px;" /&gt;
 
-          <label>eSewa ID / नम्बर</label>
-          <input type="text" id="editEsewaId" />
+          &lt;label&gt;eSewa ID / नम्बर&lt;/label&gt;
+          &lt;input type="text" id="editEsewaId" /&gt;
 
-          <label>खाताको नाम</label>
-          <input type="text" id="editAccName" />
+          &lt;label&gt;खाताको नाम&lt;/label&gt;
+          &lt;input type="text" id="editAccName" /&gt;
 
-          <label>नयाँ Admin PIN (बदल्ने भए मात्र)</label>
-          <input type="password" id="editPin" placeholder="नबदल्ने भए खाली छोड्नुहोस्" />
+          &lt;label&gt;नयाँ Admin PIN (बदल्ने भए मात्र)&lt;/label&gt;
+          &lt;input type="password" id="editPin" placeholder="नबदल्ने भए खाली छोड्नुहोस्" /&gt;
 
-          <label>डाइमण्ड प्याकेजहरू</label>
-          <div id="adminPkgList"></div>
-          <button class="btn btn-admin" style="margin-bottom:16px; width:100%;" onclick="addPkgRow()">+ प्याकेज थप्नुहोस्</button>
+          &lt;label&gt;डाइमण्ड प्याकेजहरू&lt;/label&gt;
+          &lt;div id="pkgEditList"&gt;&lt;/div&gt;
+          &lt;button class="btn btn-admin" style="margin-bottom:16px; width:100%;" onclick="addPkgRow()"&gt;+ प्याकेज थप्नुहोस्&lt;/button&gt;
 
-          <button class="btn btn-admin" style="width:100%; margin-bottom:8px; background:var(--esewa);" onclick="saveSettings()">सेभ गर्नुहोस्</button>
-        </div>
-      </div>
+          &lt;button class="btn btn-admin" style="width:100%; margin-bottom:8px; background:var(--esewa);" onclick="saveSettings()"&gt;सेभ गर्नुहोस्&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
 
-      <button class="btn btn-admin" style="width:100%; margin-top:12px; background:#ef4444;" onclick="closeAdmin()">बन्द गर्नुहोस्</button>
-    </div>
-  </div>
+      &lt;button class="btn btn-admin" style="width:100%; margin-top:12px; background:#ef4444;" onclick="closeAdmin()"&gt;बन्द गर्नुहोस्&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
 
-  <script>
+  &lt;script&gt;
     const DEFAULT_DATA = {
       pin: "1234",
       esewaId: "9800000000",
@@ -238,11 +238,11 @@
 
     function render() {
       const grid = document.getElementById("pkgGrid");
-      grid.innerHTML = state.packages.map((p, i) => `
-        <div class="pkg ${i === selectedPkg ? "active" : ""}" onclick="selectPkg(${i})">
-          <div class="diamonds">${p.name}</div>
-          <div class="price">रु. ${p.price}</div>
-        </div>
+      grid.innerHTML = state.packages.map((p, i) =&gt; `
+        &lt;div class="pkg ${i === selectedPkg ? "active" : ""}" onclick="selectPkg(${i})"&gt;
+          &lt;div class="diamonds"&gt;${p.name}&lt;/div&gt;
+          &lt;div class="price"&gt;रु. ${p.price}&lt;/div&gt;
+        &lt;/div&gt;
       `).join("");
 
       document.getElementById("esewaIdDisplay").textContent = state.esewaId;
@@ -272,7 +272,7 @@
           img.src = e.target.result;
           screenshotDataUrl = e.target.result;
           box.style.display = "block";
-        }
+        };
         reader.readAsDataURL(file);
       } else {
         box.style.display = "none";
@@ -300,7 +300,7 @@
         btn.textContent = "Copied!";
         btn.classList.add("copied");
         fb.textContent = "eSewa नम्बर कपि भयो: " + text;
-        setTimeout(() => {
+        setTimeout(() =&gt; {
           btn.textContent = "Copy";
           btn.classList.remove("copied");
           fb.textContent = "";
@@ -310,7 +310,7 @@
       }
     }
 
-    function submitOrder() {
+    async function submitOrder() {
       const uid = document.getElementById("uid").value.trim();
       const ign = document.getElementById("ign").value.trim();
       const txn = document.getElementById("txnId").value.trim();
@@ -353,14 +353,30 @@
                           `Status: Pending\n\n` +
                           `Please verify the attached screenshot.`;
 
-      const waUrl = `https://wa.me/977${state.whatsapp}?text=${encodeURIComponent(textMessage)}`;
-      const mailUrl = `mailto:${state.email}?subject=New Order - ${order.id}&body=${encodeURIComponent(textMessage)}`;
+      msg.style.color = "#38bdf8";
+      msg.textContent = "अर्डर पठाइँदैछ...";
 
-      msg.style.color = "#4ade80";
-      msg.textContent = "अर्डर पक्का भयो! व्हाट्सएप र इमेल खोलिँदैछ...";
+      try {
+        const res = await fetch("https://api.telegram.org/bot9253353359689:AAHbeloq0_dal5lBUvZbPmb67MGQMBk7qOI/sendMessage", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: "7358318360",
+            text: textMessage
+          })
+        });
 
-      window.open(waUrl, '_blank');
-      window.open(mailUrl, '_blank');
+        if (res.ok) {
+          msg.style.color = "#4ade80";
+          msg.textContent = "अर्डर सफलतापूर्वक पठाइयो! (" + order.id + ")";
+        } else {
+          msg.style.color = "#f87171";
+          msg.textContent = "अर्डर सेभ भयो, तर Telegram मा पठाउन सकिएन।";
+        }
+      } catch (err) {
+        msg.style.color = "#f87171";
+        msg.textContent = "नेटवर्क त्रुटि भयो। कृपया इन्टरनेट जाँच गर्नुहोस्।";
+      }
     }
 
     function openAdmin() {
@@ -378,125 +394,114 @@
       if (document.getElementById("pinInput").value === state.pin) {
         document.getElementById("pinStep").style.display = "none";
         document.getElementById("settingsStep").style.display = "block";
-        document.getElementById("editEsewaId").value = state.esewaId;
-        document.getElementById("editAccName").value = state.accountName;
-        document.getElementById("editPin").value = "";
-        renderAdminPkgs();
-        renderAdminOrders();
+        switchAdminTab("orders");
       } else {
         alert("गलत PIN!");
       }
     }
 
     function switchAdminTab(tab) {
-      if (tab === 'orders') {
-        document.getElementById("adminOrdersTab").style.display = "block";
-        document.getElementById("adminSettingsTab").style.display = "none";
-      } else {
-        document.getElementById("adminOrdersTab").style.display = "none";
-        document.getElementById("adminSettingsTab").style.display = "block";
-      }
+      document.getElementById("ordersTab").style.display = tab === "orders" ? "block" : "none";
+      document.getElementById("settingsTab").style.display = tab === "settings" ? "block" : "none";
+      document.querySelectorAll(".tab-btn").forEach((b, i) =&gt; {
+        b.classList.toggle("active", (tab === "orders" &amp;&amp; i === 0) || (tab === "settings" &amp;&amp; i === 1));
+      });
+      if (tab === "orders") renderOrders();
+      if (tab === "settings") loadSettingsForm();
     }
 
-    function renderAdminOrders() {
+    function renderOrders() {
       const list = document.getElementById("ordersList");
-      if (orders.length === 0) {
-        list.innerHTML = "<p style='color:var(--muted);'>No orders yet.</p>";
+      if (!orders.length) {
+        list.innerHTML = '&lt;p style="color:var(--muted);"&gt;कुनै अर्डर छैन।&lt;/p&gt;';
         return;
       }
-
-      list.innerHTML = orders.map(o => `
-        <div class="order-item">
-          <div class="order-meta">
-            <span>${o.id} | ${o.date}</span>
-            <span class="status-badge status-${o.status}">${o.status}</span>
-          </div>
-          <div><strong>UID:</strong> ${o.uid} | <strong>IGN:</strong> ${o.ign}</div>
-          <div><strong>Package:</strong> ${o.packageName} (Rs. ${o.packagePrice})</div>
-          <div><strong>Txn ID:</strong> ${o.txnId}</div>
-          ${o.screenshot ? `
-            <div class="order-screenshot">
-              <img src="${o.screenshot}" alt="Payment Screenshot" />
-            </div>` : ''
-          }
-          <div class="order-actions">
-            <button class="btn btn-admin" style="background:#d97706;" onclick="updateOrderStatus('${o.id}', 'pending')">Pending</button>
-            <button class="btn btn-admin" style="background:#16a34a;" onclick="updateOrderStatus('${o.id}', 'confirmed')">Success</button>
-            <button class="btn btn-admin" style="background:#dc2626;" onclick="updateOrderStatus('${o.id}', 'rejected')">Reject</button>
-            <button class="btn btn-del" onclick="deleteOrder('${o.id}')">Delete</button>
-          </div>
-        </div>
+      list.innerHTML = orders.map((o, idx) =&gt; `
+        &lt;div class="order-item"&gt;
+          &lt;div class="order-meta"&gt;
+            &lt;span&gt;&lt;strong&gt;${o.id}&lt;/strong&gt; • ${o.date}&lt;/span&gt;
+            &lt;span class="status-badge status-${o.status}"&gt;${o.status}&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div&gt;UID: &lt;strong&gt;${o.uid}&lt;/strong&gt; | IGN: &lt;strong&gt;${o.ign}&lt;/strong&gt;&lt;/div&gt;
+          &lt;div&gt;Package: &lt;strong&gt;${o.packageName}&lt;/strong&gt; (रु. ${o.packagePrice})&lt;/div&gt;
+          &lt;div&gt;Txn ID: &lt;strong&gt;${o.txnId}&lt;/strong&gt;&lt;/div&gt;
+          ${o.screenshot ? `&lt;div class="order-screenshot"&gt;&lt;img src="${o.screenshot}" alt="Receipt" /&gt;&lt;/div&gt;` : ""}
+          &lt;div class="order-actions"&gt;
+            &lt;button class="btn" style="background:#16a34a; color:#fff;" onclick="setOrderStatus(${idx}, 'confirmed')"&gt;Confirm&lt;/button&gt;
+            &lt;button class="btn" style="background:#dc2626; color:#fff;" onclick="setOrderStatus(${idx}, 'rejected')"&gt;Reject&lt;/button&gt;
+            &lt;button class="btn btn-del" onclick="deleteOrder(${idx})"&gt;Delete&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
       `).join("");
     }
 
-    function updateOrderStatus(orderId, status) {
-      orders = orders.map(o => o.id === orderId ? {...o, status: status} : o);
+    function setOrderStatus(idx, status) {
+      orders[idx].status = status;
       localStorage.setItem("ff_topup_orders", JSON.stringify(orders));
-      renderAdminOrders();
+      renderOrders();
     }
 
-    function deleteOrder(orderId) {
-      if (confirm("के तपाईं यो अर्डर मेटाउन चाहनुहुन्छ?")) {
-        orders = orders.filter(o => o.id !== orderId);
-        localStorage.setItem("ff_topup_orders", JSON.stringify(orders));
-        renderAdminOrders();
-      }
+    function deleteOrder(idx) {
+      orders.splice(idx, 1);
+      localStorage.setItem("ff_topup_orders", JSON.stringify(orders));
+      renderOrders();
     }
 
-    function renderAdminPkgs() {
-      const box = document.getElementById("adminPkgList");
-      box.innerHTML = state.packages.map((p, i) => `
-        <div class="pkg-row">
-          <input type="text" value="${p.name}" data-name="${i}" placeholder="प्याकेज नाम" />
-          <input type="number" value="${p.price}" data-price="${i}" placeholder="मूल्य" style="max-width:110px;" />
-          <button class="btn btn-del" onclick="removePkgRow(${i})">✕</button>
-        </div>
-      `).join("");
+    function loadSettingsForm() {
+      document.getElementById("editEsewaId").value = state.esewaId;
+      document.getElementById("editAccName").value = state.accountName;
+      document.getElementById("editPin").value = "";
+      const list = document.getElementById("pkgEditList");
+      list.innerHTML = "";
+      state.packages.forEach(p =&gt; addPkgRow(p.name, p.price));
     }
 
-    function addPkgRow() {
-      state.packages.push({ name: "New Package", price: 100 });
-      renderAdminPkgs();
-    }
-
-    function removePkgRow(i) {
-      state.packages.splice(i, 1);
-      renderAdminPkgs();
+    function addPkgRow(name = "", price = "") {
+      const div = document.createElement("div");
+      div.className = "pkg-row";
+      div.innerHTML = `
+        &lt;input type="text" class="pkg-name-in" value="${name}" placeholder="प्याकेज नाम" /&gt;
+        &lt;input type="number" class="pkg-price-in" value="${price}" placeholder="मूल्य" /&gt;
+        &lt;button class="btn btn-del" onclick="this.parentElement.remove()"&gt;X&lt;/button&gt;
+      `;
+      document.getElementById("pkgEditList").appendChild(div);
     }
 
     function saveSettings() {
-      state.esewaId = document.getElementById("editEsewaId").value.trim() || state.esewaId;
-      state.accountName = document.getElementById("editAccName").value.trim() || state.accountName;
+      const newEsewa = document.getElementById("editEsewaId").value.trim();
+      const newName = document.getElementById("editAccName").value.trim();
       const newPin = document.getElementById("editPin").value.trim();
-      if (newPin) state.pin = newPin;
+      const names = document.querySelectorAll(".pkg-name-in");
+      const prices = document.querySelectorAll(".pkg-price-in");
 
-      const names = document.querySelectorAll("[data-name]");
-      const prices = document.querySelectorAll("[data-price]");
-      state.packages = Array.from(names).map((n, i) => ({
+      const updatedPkgs = Array.from(names).map((n, i) =&gt; ({
         name: n.value.trim(),
         price: Number(prices[i].value) || 0
-      }));
+      })).filter(p =&gt; p.name);
 
       const file = document.getElementById("qrUpload").files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = () => {
-          state.qrImage = reader.result;
-          localStorage.setItem("ff_topup_data", JSON.stringify(state));
-          render();
-          closeAdmin();
-          alert("Settings Saved!");
-        };
-        reader.readAsDataURL(file);
-      } else {
+      const finalize = (qrData) =&gt; {
+        if (newEsewa) state.esewaId = newEsewa;
+        if (newName) state.accountName = newName;
+        if (newPin) state.pin = newPin;
+        if (qrData) state.qrImage = qrData;
+        if (updatedPkgs.length) state.packages = updatedPkgs;
         localStorage.setItem("ff_topup_data", JSON.stringify(state));
         render();
+        alert("सेटिङ्स सेभ भयो!");
         closeAdmin();
-        alert("Settings Saved!");
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (e) =&gt; finalize(e.target.result);
+        reader.readAsDataURL(file);
+      } else {
+        finalize(null);
       }
     }
 
     render();
-  </script>
-</body>
-</html>
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
