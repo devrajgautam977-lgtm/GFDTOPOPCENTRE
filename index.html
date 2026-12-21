@@ -96,13 +96,15 @@
     .tabs { display: flex; gap: 10px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
     .tab-btn { background: none; border: none; color: var(--muted); cursor: pointer; font-weight: 600; font-size: 1rem; }
     .tab-btn.active { color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 4px; }
-    .order-item { background: #0f172a; padding: 12px; border-radius: 10px; margin-bottom: 10px; border: 1px solid var(--border); }
-    .order-meta { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.85rem; color: var(--muted); }
-    .order-actions { display: flex; gap: 8px; margin-top: 10px; }
-    .status-badge { font-weight: 700; font-size: 0.8rem; padding: 4px 8px; border-radius: 6px; }
+    .order-item { background: #0f172a; padding: 14px; border-radius: 10px; margin-bottom: 12px; border: 1px solid var(--border); }
+    .order-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.88rem; color: var(--muted); }
+    .order-actions { display: flex; gap: 8px; margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .status-badge { font-weight: 700; font-size: 0.78rem; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; }
     .status-pending { background: #d97706; color: #fff; }
     .status-confirmed { background: #16a34a; color: #fff; }
     .status-rejected { background: #dc2626; color: #fff; }
+    .order-screenshot { margin: 10px 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; max-height: 250px; background: #1e293b; text-align: center; }
+    .order-screenshot img { max-width: 100%; max-height: 250px; object-fit: contain; display: block; margin: 0 auto; }
   </style>
 </head>
 <body>
@@ -170,12 +172,12 @@
         </div>
 
         <div id="adminOrdersTab">
-          <h4>Manage Orders</h4>
+          <h4 style="margin-top:0;">Manage Orders</h4>
           <div id="ordersList"></div>
         </div>
 
         <div id="adminSettingsTab" style="display:none;">
-          <h4>Website Configuration</h4>
+          <h4 style="margin-top:0;">Website Configuration</h4>
           <label>eSewa QR फोटो अपलोड</label>
           <input type="file" id="qrUpload" accept="image/*" style="margin-bottom:12px;" />
 
@@ -399,16 +401,20 @@
       list.innerHTML = orders.map(o => `
         <div class="order-item">
           <div class="order-meta">
-            ${o.id} | ${o.date}
+            <span>${o.id} | ${o.date}</span>
             <span class="status-badge status-${o.status}">${o.status}</span>
           </div>
           <div><strong>UID:</strong> ${o.uid} | <strong>IGN:</strong> ${o.ign}</div>
           <div><strong>Package:</strong> ${o.packageName} (Rs. ${o.packagePrice})</div>
           <div><strong>Txn ID:</strong> ${o.txnId}</div>
-          ${o.screenshot ? `<div style="margin-top:8px;"><a href="${o.screenshot}" target="_blank" style="color:var(--esewa);">View Screenshot</a></div>` : ''}
+          ${o.screenshot ? `
+            <div class="order-screenshot">
+              <img src="${o.screenshot}" alt="Payment Screenshot" />
+            </div>` : ''
+          }
           <div class="order-actions">
-            <button class="btn btn-admin" style="background:#16a34a;" onclick="updateOrderStatus('${o.id}', 'confirmed')">Confirm</button>
-            <button class="btn btn-admin" style="background:#dc2626;" onclick="updateOrderStatus('${o.id}', 'rejected')">Reject</button>
+            <button class="btn btn-admin" style="background:#16a34a; flex:1;" onclick="updateOrderStatus('${o.id}', 'confirmed')">Confirm</button>
+            <button class="btn btn-admin" style="background:#dc2626; flex:1;" onclick="updateOrderStatus('${o.id}', 'rejected')">Reject</button>
           </div>
         </div>
       `).join("");
