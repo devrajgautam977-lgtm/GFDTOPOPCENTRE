@@ -1,4 +1,4 @@
-<!DOCTYPE
+<!DOCTYPE html>
 <html lang="ne">
 <head>
   <meta charset="UTF-8" />
@@ -18,7 +18,7 @@
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
     .container { max-width: 720px; margin: 0 auto; }
     header {
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
       background: var(--card); padding: 14px 18px; border-radius: 14px;
       border: 1px solid var(--border); margin-bottom: 16px;
     }
@@ -28,7 +28,8 @@
       cursor: pointer; font-weight: 600; transition: 0.2s;
     }
     .btn-admin { background: #334155; color: var(--text); }
-    .btn-info { background: #16a34a; color: #fff; text-decoration: none; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; }
+    .btn-my-orders { background: #2563eb; color: #fff; }
+    .btn-copy-code { background: var(--accent); color: #fff; width: 100%; font-size: 1rem; padding: 12px; margin-top: 14px; }
     .btn-primary { background: var(--accent); color: #fff; width: 100%; font-size: 1rem; padding: 12px; margin-top: 14px; }
     .btn-copy {
       background: var(--esewa); color: #fff; padding: 8px 14px;
@@ -97,7 +98,7 @@
     .tab-btn { background: none; border: none; color: var(--muted); cursor: pointer; font-weight: 600; font-size: 1rem; }
     .tab-btn.active { color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 4px; }
     .order-item { background: #0f172a; padding: 14px; border-radius: 10px; margin-bottom: 12px; border: 1px solid var(--border); }
-    .order-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.88rem; color: var(--muted); }
+    .order-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.88rem; color: var(--muted); gap: 8px; flex-wrap: wrap; }
     .order-actions { display: flex; gap: 8px; margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; flex-wrap: wrap; }
     .status-badge { font-weight: 700; font-size: 0.78rem; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; }
     .status-pending { background: #d97706; color: #fff; }
@@ -105,6 +106,8 @@
     .status-rejected { background: #dc2626; color: #fff; }
     .order-screenshot { margin: 10px 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; max-height: 250px; background: #1e293b; text-align: center; }
     .order-screenshot img { max-width: 100%; max-height: 250px; object-fit: contain; display: block; margin: 0 auto; }
+    .search-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .search-row input { margin-bottom: 0; flex: 1; }
     .footer-note {
       font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 18px; line-height: 1.6;
     }
@@ -114,7 +117,10 @@
   <div class="container">
     <header>
       <h1>🔥 GFD Top Up Center</h1>
-      <button class="btn btn-admin" onclick="openAdmin()">⚙️ Admin</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-my-orders" onclick="openMyOrders()">📦 My Orders</button>
+        <button class="btn btn-admin" onclick="openAdmin()">⚙️ Admin</button>
+      </div>
     </header>
 
     <div class="card">
@@ -153,13 +159,29 @@
         ⚠️ रिमार्क वा विवरणमा केही गलत भएमा डाइमण्ड नआउन नि सक्छ, त्यसमा हामी जिम्मेवार हुँदैनौँ।
       </div>
 
-      <button class="btn btn-primary" onclick="submitOrder()">अर्डर पक्का गर्नुहोस्</button>
+      <button class="btn btn-copy-code" onclick="copyCompleteCode()">📋 पूरै कोड कपि गर्नुहोस्</button>
+      <div id="codeCopyFeedback" style="font-size:0.85rem; color:#4ade80; margin-top:6px; text-align:center; font-weight:600;"></div>
+
+      <button class="btn btn-primary" style="margin-top:10px;" onclick="submitOrder()">अर्डर पक्का गर्नुहोस्</button>
       <div class="msg" id="orderMsg"></div>
     </div>
 
     <div class="footer-note">
       ग्राहक सेवा हेल्पलाइन: <strong>9749334402</strong><br />
       काम गर्ने समय: <strong>बिहान ७:०० देखि राती ११:०० बजेसम्म</strong> &bull; डेलिभरी समय: <strong>५ देखि १० मिनेट</strong>
+    </div>
+  </div>
+
+  <!-- My Orders Modal -->
+  <div class="modal" id="myOrdersModal">
+    <div class="modal-content">
+      <h3 style="margin-top:0;">📦 My Orders (आफ्नो अर्डर चेक गर्नुहोस्)</h3>
+      <div class="search-row">
+        <input type="text" id="myOrderSearch" placeholder="Player UID वा Order ID हाल्नुहोस् (खाली राखे सबै)" oninput="renderMyOrders()" />
+        <button class="btn btn-admin" onclick="syncAndRenderMyOrders()">Refresh</button>
+      </div>
+      <div id="myOrdersList"></div>
+      <button class="btn btn-admin" style="width:100%; margin-top:12px; background:#ef4444;" onclick="closeMyOrders()">बन्द गर्नुहोस्</button>
     </div>
   </div>
 
@@ -231,6 +253,16 @@
     let selectedPkg = 0;
     let screenshotDataUrl = "";
 
+    function loadOrdersFromStorage() {
+      orders = JSON.parse(localStorage.getItem("ff_topup_orders")) || [];
+    }
+
+    function statusLabel(status) {
+      if (status === "confirmed" || status === "success") return "Success";
+      if (status === "rejected") return "Rejected";
+      return "Pending";
+    }
+
     function render() {
       const grid = document.getElementById("pkgGrid");
       grid.innerHTML = state.packages.map((p, i) => `
@@ -267,7 +299,7 @@
           img.src = e.target.result;
           screenshotDataUrl = e.target.result;
           box.style.display = "block";
-        }
+        };
         reader.readAsDataURL(file);
       } else {
         box.style.display = "none";
@@ -305,6 +337,18 @@
       }
     }
 
+    async function copyCompleteCode() {
+      const code = document.documentElement.outerHTML;
+      const fb = document.getElementById("codeCopyFeedback");
+      try {
+        await navigator.clipboard.writeText(code);
+        fb.textContent = "✅ पूरै कोड कपि भयो!";
+        setTimeout(() => { fb.textContent = ""; }, 3000);
+      } catch(e) {
+        fb.textContent = "❌ कपि गर्न सकिएन।";
+      }
+    }
+
     function submitOrder() {
       const uid = document.getElementById("uid").value.trim();
       const ign = document.getElementById("ign").value.trim();
@@ -324,6 +368,7 @@
         return;
       }
 
+      loadOrdersFromStorage();
       const order = {
         id: "ORD-" + Date.now(),
         uid: uid,
@@ -338,12 +383,66 @@
 
       orders.unshift(order);
       localStorage.setItem("ff_topup_orders", JSON.stringify(orders));
+      localStorage.setItem("ff_last_uid", uid);
 
       msg.style.color = "#4ade80";
-      msg.textContent = "✅ Done! तपाईंको अर्डर सफलतापूर्वक पेश भयो। एडमिनले छिट्टै जाँच गर्नेछन्।";
+      msg.textContent = `✅ Done! तपाईंको अर्डर (${order.id}) पेश भयो। My Orders मा स्टाटस चेक गर्न सक्नुहुन्छ।`;
+    }
+
+    function openMyOrders() {
+      loadOrdersFromStorage();
+      const lastUid = localStorage.getItem("ff_last_uid") || "";
+      const input = document.getElementById("myOrderSearch");
+      if (!input.value && lastUid) {
+        input.value = lastUid;
+      }
+      document.getElementById("myOrdersModal").classList.add("open");
+      renderMyOrders();
+    }
+
+    function closeMyOrders() {
+      document.getElementById("myOrdersModal").classList.remove("open");
+    }
+
+    function syncAndRenderMyOrders() {
+      loadOrdersFromStorage();
+      renderMyOrders();
+    }
+
+    function renderMyOrders() {
+      loadOrdersFromStorage();
+      const q = document.getElementById("myOrderSearch").value.trim().toLowerCase();
+      const list = document.getElementById("myOrdersList");
+
+      const filtered = q
+        ? orders.filter(o =>
+            String(o.uid).toLowerCase().includes(q) ||
+            String(o.id).toLowerCase().includes(q)
+          )
+        : orders;
+
+      if (filtered.length === 0) {
+        list.innerHTML = "<p style='color:var(--muted);'>कुनै अर्डर भेटिएन।</p>";
+        return;
+      }
+
+      list.innerHTML = filtered.map(o => `
+        <div class="order-item">
+          <div class="order-meta">
+            <span><strong>${o.id}</strong> | ${o.date}</span>
+            <span class="status-badge status-${o.status}">${statusLabel(o.status)}</span>
+          </div>
+          <div><strong>UID:</strong> ${o.uid} | <strong>IGN:</strong> ${o.ign || "-"}</div>
+          <div><strong>Package:</strong> ${o.packageName} (Rs. ${o.packagePrice})</div>
+          <div><strong>Txn ID:</strong> ${o.txnId}</div>
+          ${o.status === "rejected" ? `<div style="color:#fca5a5; margin-top:6px; font-size:0.88rem;">❌ यो अर्डर एडमिनले Reject गर्नुभएको छ।</div>` : ""}
+          ${o.status === "confirmed" || o.status === "success" ? `<div style="color:#4ade80; margin-top:6px; font-size:0.88rem;">✅ डाइमण्ड/प्याकेज कन्फर्म भइसकेको छ।</div>` : ""}
+        </div>
+      `).join("");
     }
 
     function openAdmin() {
+      loadOrdersFromStorage();
       document.getElementById("adminModal").classList.add("open");
       document.getElementById("pinStep").style.display = "block";
       document.getElementById("settingsStep").style.display = "none";
@@ -379,6 +478,7 @@
     }
 
     function renderAdminOrders() {
+      loadOrdersFromStorage();
       const list = document.getElementById("ordersList");
       if (orders.length === 0) {
         list.innerHTML = "<p style='color:var(--muted);'>No orders yet.</p>";
@@ -389,7 +489,7 @@
         <div class="order-item">
           <div class="order-meta">
             <span>${o.id} | ${o.date}</span>
-            <span class="status-badge status-${o.status}">${o.status}</span>
+            <span class="status-badge status-${o.status}">${statusLabel(o.status)}</span>
           </div>
           <div><strong>UID:</strong> ${o.uid} | <strong>IGN:</strong> ${o.ign}</div>
           <div><strong>Package:</strong> ${o.packageName} (Rs. ${o.packagePrice})</div>
@@ -410,16 +510,24 @@
     }
 
     function updateOrderStatus(orderId, status) {
+      loadOrdersFromStorage();
       orders = orders.map(o => o.id === orderId ? {...o, status: status} : o);
       localStorage.setItem("ff_topup_orders", JSON.stringify(orders));
       renderAdminOrders();
+      if (document.getElementById("myOrdersModal").classList.contains("open")) {
+        renderMyOrders();
+      }
     }
 
     function deleteOrder(orderId) {
       if (confirm("के तपाईं यो अर्डर मेटाउन चाहनुहुन्छ?")) {
+        loadOrdersFromStorage();
         orders = orders.filter(o => o.id !== orderId);
         localStorage.setItem("ff_topup_orders", JSON.stringify(orders));
         renderAdminOrders();
+        if (document.getElementById("myOrdersModal").classList.contains("open")) {
+          renderMyOrders();
+        }
       }
     }
 
@@ -473,6 +581,18 @@
         alert("Settings saved!");
       }
     }
+
+    window.addEventListener("storage", (e) => {
+      if (e.key === "ff_topup_orders") {
+        loadOrdersFromStorage();
+        if (document.getElementById("myOrdersModal").classList.contains("open")) {
+          renderMyOrders();
+        }
+        if (document.getElementById("settingsStep").style.display === "block") {
+          renderAdminOrders();
+        }
+      }
+    });
 
     render();
   </script>
