@@ -1,69 +1,222 @@
-<!DOCTYPE html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <title>GFD TOPUP CENTRE</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f9f9f9; color: #333; }
-        header { background-color: #1e1e1e; color: white; text-align: center; padding: 20px 0; }
-        .container { max-width: 600px; margin: 20px auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        .notice { background: #fffae6; border-left: 4px solid #ffc107; padding: 10px; margin-bottom: 20px; font-size: 14px; }
-        .qr-section { text-align: center; margin-bottom: 20px; }
-        .qr-section img { max-width: 200px; height: auto; border: 1px solid #ddd; padding: 5px; border-radius: 4px; }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; font-weight: bold; }
-        input[type="text"], select, textarea { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
-        button { background-color: #28a745; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; width: 100%; font-size: 16px; font-weight: bold; }
-        button:hover { background-color: #218838; }
-    </style>
+<head><meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FF Top-Up Nepal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #0f172a;
+    color: #f8fafc;
+  }
+</style>
 </head>
+<body class="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
 
-<body>
-    <header>
-        <h1>GFD TOPUP CENTRE</h1>
-        <p>Fast Delivery (7:00 AM - 10:00 PM)</p>
-    </header>
-
-    <div class="container">
-        <div class="notice">
-            <strong>नियम:</strong> पेमेन्ट गरेपछि अनिवार्य रूपमा स्क्रिनसट अपलोड गर्नुहोस्।
-        </div>
-
-        <div class="qr-section">
-            <h3>भुक्तानीका लागि QR कोड</h3>
-            <!-- यहाँ QR कोडको लिङ्क राख्नुहोस् -->
-            <img src="YOUR_QR_CODE_URL" alt="Payment QR Code">
-            <p>QR कोड स्क्यान गरेर पेमेन्ट गर्नुहोस्</p>
-        </div>
-
-        <form action="mailto:devrajgautam977@gmail.com" method="post" enctype="multipart/form-data">
-            <div class="form-group">
-                <label for="name">तपाईँको नाम</label>
-                <input type="text" id="name" name="name" required>
-            </div>
-            <div class="form-group">
-                <label for="uid">Free Fire Player UID</label>
-                <input type="text" id="uid" name="uid" required>
-            </div>
-            <div class="form-group">
-                <label for="package">प्याकेज छान्नुहोस्</label>
-                <select id="package" name="package">
-                    <option value="25">२५ डाइमण्ड - ३५ रूपैयाँ</option>
-                    <option value="115">११५ डाइमण्ड - १०० रूपैयाँ</option>
-                    <option value="240">२४० डाइमण्ड - २१० रूपैयाँ</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label for="proof">पेमेन्ट स्क्रिनसट अपलोड गर्नुहोस्</label>
-                <input type="file" id="proof" name="proof" accept="image/*" required>
-            </div>
-            <button type="submit">इमेलमार्फत पठाउनुहोस्</button>
-        </form>
-
-        <div style="margin-top: 20px; text-align: center;">
-            <a href="https://wa.me/9779749334402" style="padding: 10px 20px; background-color: #25D366; color: white; text-decoration: none; border-radius: 5px; font-weight: bold;">WhatsApp मा मद्दत लिनुहोस् (9749334402)</a>
-        </div>
+  <!-- Navigation -->
+  <nav class="border-b border-slate-800 bg-slate-900/60 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-xl font-bold bg-gradient-to-r from-orange-500 to-amber-500 bg-clip-text text-transparent">
+          FF TOP-UP NEPAL
+        </span>
+      </div>
+      <div id="auth-section" class="flex items-center gap-3">
+        <button id="login-btn" class="bg-orange-600 hover:bg-orange-500 text-white px-4 py-2 rounded-lg font-medium text-sm transition transition-all">
+          Login
+        </button>
+      </div>
     </div>
+  </nav>
+
+  <!-- Hero & Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-2 gap-8">
+    
+    <!-- Left Column: Selection Form -->
+    <div class="bg-slate-900/40 backdrop-blur-sm border border-slate-800 rounded-2xl p-6 shadow-xl">
+      <h2 class="text-xl font-bold mb-4 flex items-center gap-2">
+        <span>Select Package</span>
+      </h2>
+
+      <!-- Nepali Notice -->
+      <div class="mb-6 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-sm">
+        <strong class="block mb-1">कृपया ध्यान दिनुहोस्:</strong>
+        टप-अप सेवा बेलुका ७:०० बजेदेखि १०:०० बजेसम्म उपलब्ध हुनेछ। डेलिभरी समय ५ देखि १० मिनेट लाग्न सक्छ।
+      </div>
+
+      <!-- Player Info -->
+      <div class="mb-6 space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-400 mb-1.5">Player Name</label>
+          <input type="text" id="player-name" placeholder="Enter Game Nickname" 
+            class="w-full bg-slate-800/80 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-400 mb-1.5">Player UID</label>
+          <input type="number" id="player-uid" placeholder="Enter Free Fire UID" 
+            class="w-full bg-slate-800/80 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        </div>
+      </div>
+
+      <!-- Packages Grid -->
+      <div>
+        <label class="block text-sm font-medium text-slate-400 mb-3">Diamond Packages</label>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <!-- Sample Packages -->
+          <button class="package-card border border-slate-700/80 rounded-xl p-3 text-left hover:border-orange-500 transition active:scale-95" data-pkg="25 Diamonds" data-price="35">
+            <div class="font-bold text-sm">25 Diamonds</div>
+            <div class="text-xs text-orange-400 mt-1">Rs. 35</div>
+          </button>
+          <button class="package-card border border-slate-700/80 rounded-xl p-3 text-left hover:border-orange-500 transition active:scale-95" data-pkg="115 Diamonds" data-price="130">
+            <div class="font-bold text-sm">115 Diamonds</div>
+            <div class="text-xs text-orange-400 mt-1">Rs. 130</div>
+          </button>
+          <button class="package-card border border-slate-700/80 rounded-xl p-3 text-left hover:border-orange-500 transition active:scale-95" data-pkg="240 Diamonds" data-price="250">
+            <div class="font-bold text-sm">240 Diamonds</div>
+            <div class="text-xs text-orange-400 mt-1">Rs. 250</div>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Payment & Proof -->
+    <div class="bg-slate-900/40 backdrop-blur-sm border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+      <div>
+        <h2 class="text-xl font-bold mb-4">Payment & Verification</h2>
+
+        <!-- QR Upload -->
+        <div class="mb-6">
+          <label class="block text-sm font-medium text-slate-400 mb-2">Upload eSewa QR Screenshot</label>
+          <input type="file" id="qr-upload" accept="image/*" 
+            class="w-full text-sm text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-slate-800 file:text-orange-400 hover:file:bg-slate-700" />
+          <div id="qr-preview-container" class="mt-3 hidden">
+            <img id="qr-preview" class="max-h-40 rounded-lg mx-auto border border-slate-700" alt="QR Preview" />
+          </div>
+        </div>
+
+        <!-- Wallet Details -->
+        <div class="space-y-4 mb-6">
+          <div>
+            <label class="block text-sm font-medium text-slate-400 mb-1">Your Wallet Name</label>
+            <input type="text" id="wallet-name" placeholder="e.g. eSewa / Khalti" 
+              class="w-full bg-slate-800/80 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+          <div>
+            <label class="block text-sm font-medium text-slate-400 mb-1">Transaction ID</label>
+            <input type="text" id="tx-id" placeholder="Enter TXN ID" 
+              class="w-full bg-slate-800/80 border border-slate-700 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="space-y-3">
+        <button id="send-wa" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl transition shadow-lg flex items-center justify-center gap-2">
+          Send Proof via WhatsApp
+        </button>
+        <button id="send-email" class="w-full bg-red-600 hover:bg-red-500 text-white font-bold py-3.5 rounded-xl transition shadow-lg flex items-center justify-center gap-2">
+          Send Proof via Email
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Login Modal -->
+  <div id="login-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-sm w-full p-6">
+      <h3 class="text-xl font-bold mb-4">Login to Account</h3>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-400 mb-1">Email</label>
+          <input type="email" id="modal-email" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-400 mb-1">Password</label>
+          <input type="password" id="modal-pass" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-sm" />
+        </div>
+        <button id="modal-login-btn" class="w-full bg-orange-600 text-white py-2.5 rounded-xl font-bold text-sm">
+          Sign In
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    const WA_NUMBER = "9779749334402";
+    const ADMIN_EMAIL = "devrajgautam977@gmail.com";
+    let selectedPackage = "";
+    let selectedPrice = 0;
+
+    // Package Selection
+    document.querySelectorAll('.package-card').forEach(card => {
+      card.addEventListener('click', () => {
+        document.querySelectorAll('.package-card').forEach(c => c.classList.remove('border-orange-500', 'bg-orange-500/10'));
+        card.classList.add('border-orange-500', 'bg-orange-500/10');
+        selectedPackage = card.dataset.pkg;
+        selectedPrice = card.dataset.price;
+      });
+    });
+
+    // QR Preview
+    document.getElementById('qr-upload').addEventListener('change', function(e) {
+      if (e.target.files && e.target.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          document.getElementById('qr-preview').src = event.target.result;
+          document.getElementById('qr-preview-container').classList.remove('hidden');
+        }
+        reader.readAsDataURL(e.target.files[0]);
+      }
+    });
+
+    // Send WhatsApp
+    document.getElementById('send-wa').addEventListener('click', () => {
+      const name = document.getElementById('player-name').value;
+      const uid = document.getElementById('player-uid').value;
+      const wallet = document.getElementById('wallet-name').value;
+      const tx = document.getElementById('tx-id').value;
+
+      if (!uid || !selectedPackage) {
+        alert("Please fill in player UID and select a package.");
+        return;
+      }
+
+      const text = `*New Order Details*\n*Player Name:* ${name}\n*UID:* ${uid}\n*Package:* ${selectedPackage} (Rs. ${selectedPrice})\n*Wallet:* ${wallet}\n*TXN ID:* ${tx}\n\nPlease verify payment.`;
+      const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank');
+    });
+
+    // Send Email
+    document.getElementById('send-email').addEventListener('click', () => {
+      const name = document.getElementById('player-name').value;
+      const uid = document.getElementById('player-uid').value;
+      const wallet = document.getElementById('wallet-name').value;
+      const tx = document.getElementById('tx-id').value;
+
+      if (!uid || !selectedPackage) {
+        alert("Please fill in player UID and select a package.");
+        return;
+      }
+
+      const subject = `Payment Proof - UID: ${uid}`;
+      const body = `Player Name: ${name}\nUID: ${uid}\nPackage: ${selectedPackage} (Rs. ${selectedPrice})\nWallet: ${wallet}\nTransaction ID: ${tx}`;
+      
+      window.location.href = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    });
+
+    // Modal Toggle
+    document.getElementById('login-btn').addEventListener('click', () => {
+      document.getElementById('login-modal').classList.remove('hidden');
+      document.getElementById('login-modal').classList.add('flex');
+    });
+
+    document.getElementById('modal-login-btn').addEventListener('click', () => {
+      alert("Demo Authentication Successful");
+      document.getElementById('login-modal').classList.remove('flex');
+      document.getElementById('login-modal').classList.add('hidden');
+    });
+  </script>
 </body>
 </html>
