@@ -98,7 +98,7 @@
     .tab-btn.active { color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 4px; }
     .order-item { background: #0f172a; padding: 14px; border-radius: 10px; margin-bottom: 12px; border: 1px solid var(--border); }
     .order-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.88rem; color: var(--muted); }
-    .order-actions { display: flex; gap: 8px; margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
+    .order-actions { display: flex; gap: 8px; margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; flex-wrap: wrap; }
     .status-badge { font-weight: 700; font-size: 0.78rem; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; }
     .status-pending { background: #d97706; color: #fff; }
     .status-confirmed, .status-success { background: #16a34a; color: #fff; }
@@ -173,7 +173,7 @@
       <div id="pinStep">
         <label>Admin PIN (सुरुवाती: 1234)</label>
         <input type="password" id="pinInput" placeholder="PIN हाल्नुहोस्" />
-        <button class="btn btn-esewa" style="width:100%;" onclick="verifyPin()">खोल्नुहोस्</button>
+        <button class="btn btn-admin" style="width:100%;" onclick="verifyPin()">खोल्नुहोस्</button>
       </div>
 
       <div id="settingsStep" style="display:none;">
@@ -205,11 +205,11 @@
           <div id="adminPkgList"></div>
           <button class="btn btn-admin" style="margin-bottom:16px; width:100%;" onclick="addPkgRow()">+ प्याकेज थप्नुहोस्</button>
 
-          <button class="btn btn-esewa" style="width:100%; margin-bottom:8px;" onclick="saveSettings()">सेभ गर्नुहोस्</button>
+          <button class="btn btn-admin" style="width:100%; margin-bottom:8px; background:var(--esewa);" onclick="saveSettings()">सेभ गर्नुहोस्</button>
         </div>
       </div>
 
-      <button class="btn btn-admin" style="width:100%; margin-top:12px;" onclick="closeAdmin()">बन्द गर्नुहोस्</button>
+      <button class="btn btn-admin" style="width:100%; margin-top:12px; background:#ef4444;" onclick="closeAdmin()">बन्द गर्नुहोस्</button>
     </div>
   </div>
 
@@ -359,7 +359,6 @@
       msg.style.color = "#4ade80";
       msg.textContent = "अर्डर पक्का भयो! व्हाट्सएप र इमेल खोलिँदैछ...";
 
-      // Directly open without timeout
       window.open(waUrl, '_blank');
       window.open(mailUrl, '_blank');
     }
@@ -421,9 +420,10 @@
             </div>` : ''
           }
           <div class="order-actions">
-            <button class="btn btn-admin" style="background:#d97706; flex:1;" onclick="updateOrderStatus('${o.id}', 'pending')">Pending</button>
-            <button class="btn btn-admin" style="background:#16a34a; flex:1;" onclick="updateOrderStatus('${o.id}', 'confirmed')">Success</button>
-            <button class="btn btn-admin" style="background:#dc2626; flex:1;" onclick="updateOrderStatus('${o.id}', 'rejected')">Reject</button>
+            <button class="btn btn-admin" style="background:#d97706;" onclick="updateOrderStatus('${o.id}', 'pending')">Pending</button>
+            <button class="btn btn-admin" style="background:#16a34a;" onclick="updateOrderStatus('${o.id}', 'confirmed')">Success</button>
+            <button class="btn btn-admin" style="background:#dc2626;" onclick="updateOrderStatus('${o.id}', 'rejected')">Reject</button>
+            <button class="btn btn-del" onclick="deleteOrder('${o.id}')">Delete</button>
           </div>
         </div>
       `).join("");
@@ -433,6 +433,14 @@
       orders = orders.map(o => o.id === orderId ? {...o, status: status} : o);
       localStorage.setItem("ff_topup_orders", JSON.stringify(orders));
       renderAdminOrders();
+    }
+
+    function deleteOrder(orderId) {
+      if (confirm("के तपाईं यो अर्डर मेटाउन चाहनुहुन्छ?")) {
+        orders = orders.filter(o => o.id !== orderId);
+        localStorage.setItem("ff_topup_orders", JSON.stringify(orders));
+        renderAdminOrders();
+      }
     }
 
     function renderAdminPkgs() {
