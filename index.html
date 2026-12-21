@@ -23,11 +23,14 @@
       border: 1px solid var(--border); margin-bottom: 12px;
     }
     header h1 { margin: 0; font-size: 1.2rem; }
+    .header-actions { display: flex; gap: 8px; align-items: center; }
     .btn {
       border: none; border-radius: 10px; padding: 10px 14px;
       cursor: pointer; font-weight: 600; transition: 0.2s;
     }
     .btn-admin { background: #334155; color: var(--text); }
+    .btn-copy-all { background: #16a34a; color: #fff; padding: 10px 14px; }
+    .btn-copy-all.copied { background: #22c55e; }
     .btn-primary { background: var(--accent); color: #fff; width: 100%; font-size: 1rem; padding: 12px; margin-top: 12px; }
     .btn-esewa { background: #60bb46; color: #fff; text-decoration: none; display: inline-block; }
     .btn-copy {
@@ -111,14 +114,20 @@
     }
     .footer-support a { color: var(--text); text-decoration: none; font-weight: 600; }
     .footer-support a:hover { color: var(--accent); }
+    #copyAllFeedback { font-size: 0.88rem; text-align: center; margin-bottom: 10px; color: #16a34a; min-height: 1.25em; font-weight: 500; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <h1>🔥 Free Fire Top-Up</h1>
-      <button class="btn btn-admin" onclick="openAdmin()">⚙️ Admin</button>
+      <div class="header-actions">
+        <button class="btn btn-copy-all" id="copyAllBtn" onclick="copyAllCode()">📄 Copy Code</button>
+        <button class="btn btn-admin" onclick="openAdmin()">⚙️ Admin</button>
+      </div>
     </header>
+
+    <div id="copyAllFeedback"></div>
 
     <div class="card">
       <label for="uid">Free Fire Player UID</label>
@@ -236,6 +245,38 @@
     let orders = JSON.parse(localStorage.getItem("ff_topup_orders")) || [];
     let selectedPkg = 0;
     let screenshotDataUrl = "";
+
+    function copyAllCode() {
+      const btn = document.getElementById("copyAllBtn");
+      const fb = document.getElementById("copyAllFeedback");
+      const fullCode = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullCode).then(() => {
+          btn.textContent = "✓ Copied!";
+          btn.classList.add("copied");
+          fb.textContent = "सम्पूर्ण कोड क्लिपबोर्डमा कपि भयो!";
+          setTimeout(() => {
+            btn.textContent = "📄 Copy Code";
+            btn.classList.remove("copied");
+            fb.textContent = "";
+          }, 2000);
+        }).catch(err => {
+          fb.textContent = "कपि गर्न असमर्थ भइयो।";
+        });
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = fullCode;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        fb.textContent = "सम्पूर्ण कोड क्लिपबोर्डमा कपि भयो!";
+        setTimeout(() => fb.textContent = "", 2000);
+      }
+    }
 
     function render() {
       const grid = document.getElementById("pkgGrid");
@@ -432,51 +473,4 @@
 
     function updateOrderStatus(orderId, status) {
       orders = orders.map(o => o.id === orderId ? {...o, status: status} : o);
-      localStorage.setItem("ff_topup_orders", JSON.stringify(orders));
-      renderAdminOrders();
-    }
-
-    function renderAdminPkgs() {
-      const box = document.getElementById("adminPkgList");
-      box.innerHTML = state.packages.map((p, i) => `
-        <div class="pkg-row">
-          <input type="text" value="${p.name}" data-name="${i}" placeholder="प्याकेज नाम" />
-          <input type="number" value="${p.price}" data-price="${i}" placeholder="मूल्य" style="max-width:110px;" />
-          <button class="btn btn-del" onclick="removePkgRow(${i})">✕</button>
-        </div>
-      `).join("");
-    }
-
-    function addPkgRow() {
-      state.packages.push({ name: "New Package", price: 100 });
-      renderAdminPkgs();
-    }
-
-    function removePkgRow(i) {
-      state.packages.splice(i, 1);
-      renderAdminPkgs();
-    }
-
-    function saveSettings() {
-      state.esewaId = document.getElementById("editEsewaId").value.trim() || state.esewaId;
-      state.accountName = document.getElementById("editAccName").value.trim() || state.accountName;
-      const newPin = document.getElementById("editPin").value.trim();
-      if (newPin) state.pin = newPin;
-
-      const names = document.querySelectorAll("[data-name]");
-      const prices = document.querySelectorAll("[data-price]");
-      state.packages = Array.from(names).map((n, i) => ({
-        name: n.value.trim(),
-        price: Number(prices[i].value) || 0
-      }));
-
-      const file = document.getElementById("qrUpload").files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = () => {
-          state.qrImage = reader.result;
-          localStorage.setItem("ff_topup_data", JSON.stringify(state));
-          render();
-          closeAdmin();
-          alert("Settings Saved!");
-       
+      localStorage.setItem("ff_topup_orders", JSON.stringify
