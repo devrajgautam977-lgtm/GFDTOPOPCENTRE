@@ -1,1 +1,480 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GFD Top Up Center - Free Fire Diamond</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f97316;
+      --esewa: #60bb46;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 720px; margin: 0 auto; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--card); padding: 14px 18px; border-radius: 14px;
+      border: 1px solid var(--border); margin-bottom: 16px;
+    }
+    header h1 { margin: 0; font-size: 1.2rem; }
+    .btn {
+      border: none; border-radius: 10px; padding: 10px 14px;
+      cursor: pointer; font-weight: 600; transition: 0.2s;
+    }
+    .btn-admin { background: #334155; color: var(--text); }
+    .btn-info { background: #16a34a; color: #fff; text-decoration: none; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; }
+    .btn-primary { background: var(--accent); color: #fff; width: 100%; font-size: 1rem; padding: 12px; margin-top: 14px; }
+    .btn-copy {
+      background: var(--esewa); color: #fff; padding: 8px 14px;
+      font-size: 0.9rem; border-radius: 8px; border: none; cursor: pointer;
+    }
+    .btn-copy.copied { background: #16a34a; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px; margin-bottom: 16px;
+    }
+    .warning-card {
+      background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5; padding: 14px; border-radius: 12px; font-size: 0.88rem;
+      margin-bottom: 14px; text-align: center; font-weight: 500;
+    }
+    label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 0.9rem; }
+    input[type="text"], input[type="number"], input[type="password"] {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0f172a; color: var(--text);
+      margin-bottom: 12px;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 10px; margin-top: 8px;
+    }
+    .pkg {
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      text-align: center; cursor: pointer; background: #0f172a;
+    }
+    .pkg.active { border-color: var(--accent); background: #1e293b; }
+    .pkg .diamonds { font-weight: 700; font-size: 1.05rem; }
+    .pkg .price { color: var(--esewa); font-weight: 600; margin-top: 4px; }
+    .qr-box {
+      text-align: center; background: #0f172a; padding: 16px;
+      border-radius: 12px; border: 1px dashed var(--border);
+    }
+    .qr-box img { max-width: 200px; border-radius: 10px; margin-bottom: 10px; background: #fff; padding: 6px; }
+    .copy-row {
+      display: flex; justify-content: center; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-top: 8px;
+    }
+    .esewa-id {
+      font-size: 1.1rem; font-weight: 700; letter-spacing: 0.5px;
+      background: #1e293b; padding: 8px 14px; border-radius: 8px;
+    }
+    .preview-box {
+      margin-top: 10px; border-radius: 8px; max-height: 150px; overflow: hidden;
+      display: none; border: 1px solid var(--border);
+    }
+    .preview-box img { width: 100%; height: 100%; object-fit: contain; }
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal.open { display: flex; }
+    .modal-content {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; width: 100%; max-width: 600px;
+      max-height: 85vh; overflow-y: auto;
+    }
+    .pkg-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .pkg-row input { margin-bottom: 0; }
+    .btn-del { background: #ef4444; color: #fff; padding: 8px 12px; border-radius: 8px; }
+    .msg { margin-top: 12px; font-size: 0.95rem; text-align: center; font-weight: 500; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .tab-btn { background: none; border: none; color: var(--muted); cursor: pointer; font-weight: 600; font-size: 1rem; }
+    .tab-btn.active { color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 4px; }
+    .order-item { background: #0f172a; padding: 14px; border-radius: 10px; margin-bottom: 12px; border: 1px solid var(--border); }
+    .order-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.88rem; color: var(--muted); }
+    .order-actions { display: flex; gap: 8px; margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; flex-wrap: wrap; }
+    .status-badge { font-weight: 700; font-size: 0.78rem; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; }
+    .status-pending { background: #d97706; color: #fff; }
+    .status-confirmed, .status-success { background: #16a34a; color: #fff; }
+    .status-rejected { background: #dc2626; color: #fff; }
+    .order-screenshot { margin: 10px 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; max-height: 250px; background: #1e293b; text-align: center; }
+    .order-screenshot img { max-width: 100%; max-height: 250px; object-fit: contain; display: block; margin: 0 auto; }
+    .footer-note {
+      font-size: 0.78rem; color: var(--muted); text-align: center; margin-top: 18px; line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔥 GFD Top Up Center</h1>
+      <div style="display: flex; gap: 8px;">
+        <a href="https://wa.me/9779749334402" target="_blank" class="btn btn-info">📞 Support</a>
+        <button class="btn btn-admin" onclick="openAdmin()">⚙️ Admin</button>
+      </div>
+    </header>
 
+    <div class="card">
+      <label for="uid">Free Fire Player UID</label>
+      <input type="text" id="uid" placeholder="उदाहरण: 1234567890" />
+
+      <label for="ign">Free Fire IGN (In-Game Name)</label>
+      <input type="text" id="ign" placeholder="उदाहरण: GamerKing" />
+
+      <label>डाइमण्ड प्याकेज छान्नुहोस्</label>
+      <div class="grid" id="pkgGrid"></div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0;">eSewa भुक्तानी विवरण</h3>
+      <div class="qr-box">
+        <img id="qrPreview" alt="eSewa QR" />
+        <div id="accNameDisplay" style="color:var(--muted); margin-bottom:8px; font-size:0.95rem;"></div>
+        <div class="copy-row">
+          <span class="esewa-id" id="esewaIdDisplay"></span>
+          <button type="button" class="btn-copy" id="copyBtn" onclick="copyEsewaId()">Copy</button>
+        </div>
+        <div id="copyFeedback" style="font-size:0.85rem; color:#4ade80; margin-top:8px; min-height:1.2em;"></div>
+      </div>
+
+      <label for="txnId" style="margin-top:16px;">eSewa Transaction ID</label>
+      <input type="text" id="txnId" placeholder="भुक्तानी गरेपछिको कोड लेख्नुहोस्" />
+
+      <label style="margin-top:14px;">पेमेन्ट स्क्रिनसट अपलोड गर्नुहोस्</label>
+      <input type="file" id="screenshotInput" accept="image/*" onchange="previewScreenshot(this)" />
+      <div class="preview-box" id="screenshotBox">
+        <img id="screenshotPreview" alt="Screenshot" />
+      </div>
+
+      <div class="warning-card">
+        ⚠️ रिमार्क वा विवरणमा केही गलत भएमा डाइमण्ड नआउन नि सक्छ, त्यसमा हामी जिम्मेवार हुँदैनौँ।
+      </div>
+
+      <button class="btn btn-primary" onclick="submitOrder()">अर्डर पक्का गर्नुहोस्</button>
+      <div class="msg" id="orderMsg"></div>
+    </div>
+
+    <div class="footer-note">
+      ग्राहक सेवा हेल्पलाइन: <strong>9749334402</strong> &bull; WhatsApp: <strong>9749334402</strong> &bull; इमेल: <strong>devrajgautam977@gmail.com</strong><br />
+      काम गर्ने समय: <strong>बिहान ७:०० देखि राती ११:०० बजेसम्म</strong> &bull; डेलिभरी समय: <strong>५ देखि १० मिनेट</strong>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="modal" id="adminModal">
+    <div class="modal-content">
+      <h3 style="margin-top:0;">⚙️ Admin / Settings</h3>
+      <div id="pinStep">
+        <label>Admin PIN (सुरुवाती: 1234)</label>
+        <input type="password" id="pinInput" placeholder="PIN हाल्नुहोस्" />
+        <button class="btn btn-admin" style="width:100%;" onclick="verifyPin()">खोल्नुहोस्</button>
+      </div>
+
+      <div id="settingsStep" style="display:none;">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchAdminTab('orders')">Orders</button>
+          <button class="tab-btn" onclick="switchAdminTab('settings')">Settings</button>
+        </div>
+
+        <div id="adminOrdersTab">
+          <h4 style="margin-top:0;">Manage Orders</h4>
+          <div id="ordersList"></div>
+        </div>
+
+        <div id="adminSettingsTab" style="display:none;">
+          <h4 style="margin-top:0;">Website Configuration</h4>
+          <label>eSewa QR फोटो अपलोड</label>
+          <input type="file" id="qrUpload" accept="image/*" style="margin-bottom:12px;" />
+
+          <label>eSewa ID / नम्बर</label>
+          <input type="text" id="editEsewaId" />
+
+          <label>खाताको नाम</label>
+          <input type="text" id="editAccName" />
+
+          <label>नयाँ Admin PIN (बदल्ने भए मात्र)</label>
+          <input type="password" id="editPin" placeholder="नबदल्ने भए खाली छोड्नुहोस्" />
+
+          <label>डाइमण्ड प्याकेजहरू</label>
+          <div id="adminPkgList"></div>
+          <button class="btn btn-admin" style="margin-bottom:16px; width:100%;" onclick="addPkgRow()">+ प्याकेज थप्नुहोस्</button>
+
+          <button class="btn btn-admin" style="width:100%; margin-bottom:8px; background:var(--esewa);" onclick="saveSettings()">सेभ गर्नुहोस्</button>
+        </div>
+      </div>
+
+      <button class="btn btn-admin" style="width:100%; margin-top:12px; background:#ef4444;" onclick="closeAdmin()">बन्द गर्नुहोस्</button>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_DATA = {
+      pin: "1234",
+      esewaId: "9800000000",
+      accountName: "GFD Top Up Center",
+      qrImage: "",
+      whatsapp: "9749334402",
+      email: "devrajgautam977@gmail.com",
+      packages: [
+        { name: "25 Diamonds", price: 35 },
+        { name: "100 Diamonds", price: 115 },
+        { name: "310 Diamonds", price: 340 },
+        { name: "520 Diamonds", price: 560 },
+        { name: "Weekly Membership", price: 220 },
+        { name: "Monthly Membership", price: 1050 }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem("ff_topup_data")) || DEFAULT_DATA;
+    let orders = JSON.parse(localStorage.getItem("ff_topup_orders")) || [];
+    let selectedPkg = 0;
+    let screenshotDataUrl = "";
+
+    function render() {
+      const grid = document.getElementById("pkgGrid");
+      grid.innerHTML = state.packages.map((p, i) => `
+        <div class="pkg ${i === selectedPkg ? "active" : ""}" onclick="selectPkg(${i})">
+          <div class="diamonds">${p.name}</div>
+          <div class="price">रु. ${p.price}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("esewaIdDisplay").textContent = state.esewaId;
+      document.getElementById("accNameDisplay").textContent = "नाम: " + state.accountName;
+      const qrImg = document.getElementById("qrPreview");
+      if (state.qrImage) {
+        qrImg.src = state.qrImage;
+        qrImg.style.display = "inline-block";
+      } else {
+        qrImg.style.display = "none";
+      }
+    }
+
+    function selectPkg(i) {
+      selectedPkg = i;
+      render();
+    }
+
+    function previewScreenshot(input) {
+      const file = input.files[0];
+      const box = document.getElementById("screenshotBox");
+      const img = document.getElementById("screenshotPreview");
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          img.src = e.target.result;
+          screenshotDataUrl = e.target.result;
+          box.style.display = "block";
+        }
+        reader.readAsDataURL(file);
+      } else {
+        box.style.display = "none";
+        screenshotDataUrl = "";
+      }
+    }
+
+    async function copyEsewaId() {
+      const text = state.esewaId;
+      const btn = document.getElementById("copyBtn");
+      const fb = document.getElementById("copyFeedback");
+      try {
+        if (navigator.clipboard) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        fb.textContent = "eSewa नम्बर कपि भयो: " + text;
+        setTimeout(() => {
+          btn.textContent = "Copy";
+          btn.classList.remove("copied");
+          fb.textContent = "";
+        }, 2000);
+      } catch (e) {
+        fb.textContent = "कपि गर्न सकिएन, म्यानुअली कपि गर्नुहोस्।";
+      }
+    }
+
+    function submitOrder() {
+      const uid = document.getElementById("uid").value.trim();
+      const ign = document.getElementById("ign").value.trim();
+      const txn = document.getElementById("txnId").value.trim();
+      const pkg = state.packages[selectedPkg];
+      const msg = document.getElementById("orderMsg");
+
+      if (!uid || !txn || !pkg) {
+        msg.style.color = "#f87171";
+        msg.textContent = "कृपया Player UID, IGN र Transaction ID भर्नुहोस्।";
+        return;
+      }
+
+      if (!screenshotDataUrl) {
+        msg.style.color = "#f87171";
+        msg.textContent = "कृपया पेमेन्ट स्क्रिनसट अपलोड गर्नुहोस्।";
+        return;
+      }
+
+      const order = {
+        id: "ORD-" + Date.now(),
+        uid: uid,
+        ign: ign,
+        packageName: pkg.name,
+        packagePrice: pkg.price,
+        txnId: txn,
+        screenshot: screenshotDataUrl,
+        status: "pending",
+        date: new Date().toLocaleString()
+      };
+
+      orders.unshift(order);
+      localStorage.setItem("ff_topup_orders", JSON.stringify(orders));
+
+      const textMessage = "*NEW FREE FIRE TOP-UP ORDER*\n" +
+                          `Order ID: ${order.id}\n` +
+                          `Player UID: ${order.uid}\n` +
+                          `Player IGN: ${order.ign}\n` +
+                          `Package: ${order.packageName} (Rs. ${order.packagePrice})\n` +
+                          `Transaction ID: ${order.txnId}\n` +
+                          `Status: Pending\n\n` +
+                          `Please verify the attached screenshot.`;
+
+      const waUrl = `https://wa.me/977${state.whatsapp}?text=${encodeURIComponent(textMessage)}`;
+      const mailUrl = `mailto:${state.email}?subject=New Order - ${order.id}&body=${encodeURIComponent(textMessage)}`;
+
+      msg.style.color = "#4ade80";
+      msg.textContent = "अर्डर पक्का भयो! व्हाट्सएप र इमेल खोलिँदैछ...";
+
+      window.open(waUrl, '_blank');
+      window.open(mailUrl, '_blank');
+    }
+
+    function openAdmin() {
+      document.getElementById("adminModal").classList.add("open");
+      document.getElementById("pinStep").style.display = "block";
+      document.getElementById("settingsStep").style.display = "none";
+      document.getElementById("pinInput").value = "";
+    }
+
+    function closeAdmin() {
+      document.getElementById("adminModal").classList.remove("open");
+    }
+
+    function verifyPin() {
+      if (document.getElementById("pinInput").value === state.pin) {
+        document.getElementById("pinStep").style.display = "none";
+        document.getElementById("settingsStep").style.display = "block";
+        document.getElementById("editEsewaId").value = state.esewaId;
+        document.getElementById("editAccName").value = state.accountName;
+        document.getElementById("editPin").value = "";
+        renderAdminPkgs();
+        renderAdminOrders();
+      } else {
+        alert("गलत PIN!");
+      }
+    }
+
+    function switchAdminTab(tab) {
+      if (tab === 'orders') {
+        document.getElementById("adminOrdersTab").style.display = "block";
+        document.getElementById("adminSettingsTab").style.display = "none";
+      } else {
+        document.getElementById("adminOrdersTab").style.display = "none";
+        document.getElementById("adminSettingsTab").style.display = "block";
+      }
+    }
+
+    function renderAdminOrders() {
+      const list = document.getElementById("ordersList");
+      if (orders.length === 0) {
+        list.innerHTML = "<p style='color:var(--muted);'>No orders yet.</p>";
+        return;
+      }
+
+      list.innerHTML = orders.map(o => `
+        <div class="order-item">
+          <div class="order-meta">
+            <span>${o.id} | ${o.date}</span>
+            <span class="status-badge status-${o.status}">${o.status}</span>
+          </div>
+          <div><strong>UID:</strong> ${o.uid} | <strong>IGN:</strong> ${o.ign}</div>
+          <div><strong>Package:</strong> ${o.packageName} (Rs. ${o.packagePrice})</div>
+          <div><strong>Txn ID:</strong> ${o.txnId}</div>
+          ${o.screenshot ? `
+            <div class="order-screenshot">
+              <img src="${o.screenshot}" alt="Payment Screenshot" />
+            </div>` : ''
+          }
+          <div class="order-actions">
+            <button class="btn btn-admin" style="background:#d97706;" onclick="updateOrderStatus('${o.id}', 'pending')">Pending</button>
+            <button class="btn btn-admin" style="background:#16a34a;" onclick="updateOrderStatus('${o.id}', 'confirmed')">Success</button>
+            <button class="btn btn-admin" style="background:#dc2626;" onclick="updateOrderStatus('${o.id}', 'rejected')">Reject</button>
+            <button class="btn btn-del" onclick="deleteOrder('${o.id}')">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateOrderStatus(orderId, status) {
+      orders = orders.map(o => o.id === orderId ? {...o, status: status} : o);
+      localStorage.setItem("ff_topup_orders", JSON.stringify(orders));
+      renderAdminOrders();
+    }
+
+    function deleteOrder(orderId) {
+      if (confirm("के तपाईं यो अर्डर मेटाउन चाहनुहुन्छ?")) {
+        orders = orders.filter(o => o.id !== orderId);
+        localStorage.setItem("ff_topup_orders", JSON.stringify(orders));
+        renderAdminOrders();
+      }
+    }
+
+    function renderAdminPkgs() {
+      const box = document.getElementById("adminPkgList");
+      box.innerHTML = state.packages.map((p, i) => `
+        <div class="pkg-row">
+          <input type="text" value="${p.name}" data-name="${i}" placeholder="प्याकेज नाम" />
+          <input type="number" value="${p.price}" data-price="${i}" placeholder="मूल्य" style="max-width:110px;" />
+          <button class="btn btn-del" onclick="removePkgRow(${i})">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function addPkgRow() {
+      state.packages.push({ name: "New Package", price: 100 });
+      renderAdminPkgs();
+    }
+
+    function removePkgRow(i) {
+      state.packages.splice(i, 1);
+      renderAdminPkgs();
+    }
+
+    function saveSettings() {
+      state.esewaId = document.getElementById("editEsewaId").value.trim() || state.esewaId;
+      state.accountName = document.getElementById("editAccName").value.trim() || state.accountName;
+      const newPin = document.getElementById("editPin").value.trim();
+      if (newPin) state.pin = newPin;
+
+      const names = document.querySelectorAll("[data-name]");
+      const prices = document.querySelectorAll("[data-price]");
+      state.packages = Array.from(names).map((n, i) => ({
+        name: n.value.trim(),
+        price: Number(prices[i].value) || 0
+      }));
+
+      const file = do
