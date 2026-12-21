@@ -1,36 +1,212 @@
 &lt;!DOCTYPE html&gt;
 &lt;html lang="ne"&gt;
 &lt;head&gt;
-    &lt;meta charset="UTF-8"&gt;
-    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-    &lt;title&gt;GFD Top Up Center&lt;/title&gt;
-    &lt;style&gt;
-        body { font-family: Arial, sans-serif; background-color: #f4f4f9; margin: 0; padding: 20px; text-align: center; }
-        .container { max-width: 400px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
-        h1 { color: #ff4500; }
-        input, select, button { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
-        button { background-color: #ff4500; color: white; font-weight: bold; cursor: pointer; }
-        button:hover { background-color: #e03d00; }
-    &lt;/style&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;Free Fire Top-Up Nepal&lt;/title&gt;
+  &lt;style&gt;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; padding: 16px; }
+    .container { max-width: 720px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 20px; padding: 16px; background: #1e293b; border-radius: 12px; border: 1px solid #334155; }
+    header h1 { color: #f97316; font-size: 24px; margin-bottom: 6px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn { flex: 1; padding: 10px; border: none; border-radius: 8px; background: #1e293b; color: #cbd5e1; cursor: pointer; font-weight: bold; }
+    .tab-btn.active { background: #f97316; color: #fff; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    .hidden { display: none; }
+    label { display: block; margin-top: 12px; margin-bottom: 4px; font-size: 14px; color: #cbd5e1; }
+    input, select { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; }
+    .btn { margin-top: 14px; padding: 10px 14px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; display: inline-block; text-decoration: none; text-align: center; }
+    .btn-primary { width: 100%; background: #f97316; color: #fff; }
+    .btn-wa { background: #22c55e; color: #fff; margin-right: 8px; }
+    .btn-mail { background: #3b82f6; color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; margin-right: 6px; margin-top: 8px; }
+    .order-item { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 12px; margin-top: 10px; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: bold; }
+    .Pending { background: #f59e0b; color: #000; }
+    .Success { background: #22c55e; color: #fff; }
+    .Rejected { background: #ef4444; color: #fff; }
+  &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-    &lt;div class="container"&gt;
-        &lt;h1&gt;GFD Top Up Center&lt;/h1&gt;
-        &lt;p&gt;फ्रि फायर तथा अन्य गेमहरूको लागि तुरुन्त टप अप गर्नुहोस्!&lt;/p&gt;
-        &lt;form&gt;
-            &lt;label for="uid"&gt;खेलाडी UID (Player UID):&lt;/label&gt;
-            &lt;input type="text" id="uid" name="uid" placeholder="तपाईको UID यहाँ लेख्नुहोस्" required&gt;
-            
-            &lt;label for="package"&gt;प्याकेज छान्नुहोस् (Select Package):&lt;/label&gt;
-            &lt;select id="package" name="package"&gt;
-                &lt;option value="100"&gt;100 Diamonds - Rs. 100&lt;/option&gt;
-                &lt;option value="310"&gt;310 Diamonds - Rs. 300&lt;/option&gt;
-                &lt;option value="520"&gt;520 Diamonds - Rs. 500&lt;/option&gt;
-                &lt;option value="1060"&gt;1060 Diamonds - Rs. 1000&lt;/option&gt;
-            &lt;/select&gt;
+  &lt;div class="container"&gt;
+    &lt;header&gt;
+      &lt;h1&gt;🔥 Free Fire Top-Up Nepal&lt;/h1&gt;
+      &lt;p&gt;छिटो, सुरक्षित र भरपर्दो डाइमन्ड टप-अप सेवा&lt;/p&gt;
+    &lt;/header&gt;
 
-            &lt;button type="submit"&gt;टप अप गर्नुहोस् (Top Up Now)&lt;/button&gt;
-        &lt;/form&gt;
+    &lt;div class="tabs"&gt;
+      &lt;button class="tab-btn active" onclick="showTab('order')"&gt;टप-अप अर्डर&lt;/button&gt;
+      &lt;button class="tab-btn" onclick="showTab('myorders')"&gt;माइ अर्डर&lt;/button&gt;
+      &lt;button class="tab-btn" onclick="showTab('admin')"&gt;एडमिन प्यानल&lt;/button&gt;
     &lt;/div&gt;
+
+    &lt;div id="tab-order" class="card"&gt;
+      &lt;h2&gt;नयाँ टप-अप अर्डर&lt;/h2&gt;
+      &lt;form id="orderForm"&gt;
+        &lt;label&gt;Player UID&lt;/label&gt;
+        &lt;input type="text" id="uid" required placeholder="उदाहरण: 123456789" /&gt;
+
+        &lt;label&gt;डाइमन्ड प्याक छान्नुहोस्&lt;/label&gt;
+        &lt;select id="pack"&gt;
+          &lt;option value="25 Diamonds - Rs. 40"&gt;25 Diamonds - Rs. 40&lt;/option&gt;
+          &lt;option value="100 Diamonds - Rs. 150"&gt;100 Diamonds - Rs. 150&lt;/option&gt;
+          &lt;option value="310 Diamonds - Rs. 450"&gt;310 Diamonds - Rs. 450&lt;/option&gt;
+          &lt;option value="520 Diamonds - Rs. 750"&gt;520 Diamonds - Rs. 750&lt;/option&gt;
+          &lt;option value="1060 Diamonds - Rs. 1450"&gt;1060 Diamonds - Rs. 1450&lt;/option&gt;
+          &lt;option value="Weekly Membership - Rs. 240"&gt;Weekly Membership - Rs. 240&lt;/option&gt;
+          &lt;option value="Monthly Membership - Rs. 1150"&gt;Monthly Membership - Rs. 1150&lt;/option&gt;
+        &lt;/select&gt;
+
+        &lt;label&gt;भुक्तानी माध्यम&lt;/label&gt;
+        &lt;select id="method"&gt;
+          &lt;option value="eSewa"&gt;eSewa&lt;/option&gt;
+          &lt;option value="Khalti"&gt;Khalti&lt;/option&gt;
+          &lt;option value="IME Pay"&gt;IME Pay&lt;/option&gt;
+        &lt;/select&gt;
+
+        &lt;label&gt;Transaction ID / Remarks&lt;/label&gt;
+        &lt;input type="text" id="txid" required placeholder="भुक्तानीको ट्रान्जेक्सन आईडी" /&gt;
+
+        &lt;button type="submit" class="btn btn-primary"&gt;अर्डर सबमिट गर्नुहोस्&lt;/button&gt;
+      &lt;/form&gt;
+
+      &lt;div id="notifyBox" class="hidden" style="margin-top:16px;"&gt;
+        &lt;p style="color:#4ade80; font-weight:bold;"&gt;✅ अर्डर सुरक्षित भयो! अब नोटिफिकेसन पठाउनुहोस्:&lt;/p&gt;
+        &lt;a id="waLink" class="btn btn-wa" target="_blank"&gt;WhatsApp मा पठाउनुहोस्&lt;/a&gt;
+        &lt;a id="mailLink" class="btn btn-mail"&gt;Email मा पठाउनुहोस्&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id="tab-myorders" class="card hidden"&gt;
+      &lt;h2&gt;माइ अर्डर (My Orders)&lt;/h2&gt;
+      &lt;label&gt;UID बाट खोज्नुहोस्&lt;/label&gt;
+      &lt;input type="text" id="filterUid" placeholder="आफ्नो UID लेख्नुहोस्..." oninput="renderMyOrders()" /&gt;
+      &lt;div id="myOrdersList"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div id="tab-admin" class="card hidden"&gt;
+      &lt;h2&gt;एडमिन प्यानल&lt;/h2&gt;
+      &lt;div id="adminLoginBox"&gt;
+        &lt;label&gt;पासवर्ड&lt;/label&gt;
+        &lt;input type="password" id="adminPass" placeholder="पासवर्ड लेख्नुहोस् (admin123)" /&gt;
+        &lt;button class="btn btn-primary" onclick="loginAdmin()"&gt;लगइन गर्नुहोस्&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div id="adminPanel" class="hidden"&gt;
+        &lt;p style="margin-bottom:8px; color:#94a3b8;"&gt;सबै अर्डरहरूको स्टेटस यहाँबाट अपडेट गर्नुहोस्:&lt;/p&gt;
+        &lt;div id="adminOrdersList"&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;script&gt;
+    const ADMIN_WA = "9779749334402";
+    const ADMIN_EMAIL = "devrajgautam977@gmail.com";
+    const ADMIN_PASSWORD = "admin123";
+    const STORAGE_KEY = "ff_topup_orders";
+
+    function getOrders() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    }
+
+    function saveOrders(orders) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+    }
+
+    function showTab(name) {
+      ["order", "myorders", "admin"].forEach(t =&gt; {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== name);
+      });
+      document.querySelectorAll(".tab-btn").forEach((b, i) =&gt; {
+        b.classList.toggle("active", ["order", "myorders", "admin"][i] === name);
+      });
+      if (name === "myorders") renderMyOrders();
+      if (name === "admin") renderAdminOrders();
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const uid = document.getElementById("uid").value.trim();
+      const pack = document.getElementById("pack").value;
+      const method = document.getElementById("method").value;
+      const txid = document.getElementById("txid").value.trim();
+      const orderId = "FF-" + Date.now().toString().slice(-6);
+
+      const order = {
+        id: orderId,
+        uid,
+        pack,
+        method,
+        txid,
+        status: "Pending",
+        date: new Date().toLocaleString()
+      };
+
+      const orders = getOrders();
+      orders.unshift(order);
+      saveOrders(orders);
+
+      const msg = `नयाँ Free Fire Top-Up अर्डर\nOrder ID: ${orderId}\nUID: ${uid}\nPack: ${pack}\nPayment: ${method}\nTxID: ${txid}`;
+      document.getElementById("waLink").href = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(msg)}`;
+      document.getElementById("mailLink").href = `mailto:${ADMIN_EMAIL}?subject=${encodeURIComponent("New Top-Up Order " + orderId)}&amp;body=${encodeURIComponent(msg)}`;
+      document.getElementById("notifyBox").classList.remove("hidden");
+      this.reset();
+    });
+
+    function renderMyOrders() {
+      const q = document.getElementById("filterUid").value.trim();
+      const orders = getOrders().filter(o =&gt; !q || o.uid.includes(q));
+      const box = document.getElementById("myOrdersList");
+      if (!orders.length) {
+        box.innerHTML = "&lt;p style='margin-top:12px;color:#94a3b8;'&gt;कुनै अर्डर फेला परेन।&lt;/p&gt;";
+        return;
+      }
+      box.innerHTML = orders.map(o =&gt; `
+        &lt;div class="order-item"&gt;
+          &lt;strong&gt;${o.id}&lt;/strong&gt; - &lt;span class="badge ${o.status}"&gt;${o.status}&lt;/span&gt;
+          &lt;p&gt;UID: ${o.uid} | ${o.pack}&lt;/p&gt;
+          &lt;p style="font-size:12px;color:#94a3b8;"&gt;${o.method} | TxID: ${o.txid} | ${o.date}&lt;/p&gt;
+        &lt;/div&gt;
+      `).join("");
+    }
+
+    function loginAdmin() {
+      const pass = document.getElementById("adminPass").value;
+      if (pass === ADMIN_PASSWORD) {
+        document.getElementById("adminLoginBox").classList.add("hidden");
+        document.getElementById("adminPanel").classList.remove("hidden");
+        renderAdminOrders();
+      } else {
+        alert("गलत पासवर्ड!");
+      }
+    }
+
+    function updateStatus(id, status) {
+      const orders = getOrders().map(o =&gt; o.id === id ? { ...o, status } : o);
+      saveOrders(orders);
+      renderAdminOrders();
+      renderMyOrders();
+    }
+
+    function renderAdminOrders() {
+      const orders = getOrders();
+      const box = document.getElementById("adminOrdersList");
+      if (!orders.length) {
+        box.innerHTML = "&lt;p style='color:#94a3b8;'&gt;अहिले कुनै अर्डर छैन।&lt;/p&gt;";
+        return;
+      }
+      box.innerHTML = orders.map(o =&gt; `
+        &lt;div class="order-item"&gt;
+          &lt;strong&gt;${o.id}&lt;/strong&gt; - &lt;span class="badge ${o.status}"&gt;${o.status}&lt;/span&gt;
+          &lt;p&gt;UID: ${o.uid} | ${o.pack}&lt;/p&gt;
+          &lt;p style="font-size:12px;color:#94a3b8;"&gt;${o.method} | TxID: ${o.txid}&lt;/p&gt;
+          &lt;button class="btn btn-sm Pending" onclick="updateStatus('${o.id}', 'Pending')"&gt;Pending&lt;/button&gt;
+          &lt;button class="btn btn-sm Success" onclick="updateStatus('${o.id}', 'Success')"&gt;Success&lt;/button&gt;
+          &lt;button class="btn btn-sm Rejected" onclick="updateStatus('${o.id}', 'Rejected')"&gt;Rejected&lt;/button&gt;
+        &lt;/div&gt;
+      `).join("");
+    }
+  &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
