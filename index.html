@@ -3,159 +3,378 @@
 &lt;head&gt;
   &lt;meta charset="UTF-8" /&gt;
   &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
-  &lt;title&gt;GFD Top Up Center&lt;/title&gt;
+  &lt;title&gt;GFD Top Up Center — Free Fire Diamonds&lt;/title&gt;
   &lt;style&gt;
-    body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
-    .container { max-width: 720px; margin: 0 auto; }
-    .nav { display: flex; gap: 8px; margin-bottom: 16px; }
-    .nav button { flex: 1; padding: 10px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; background: #1e293b; color: #e2e8f0; }
-    .nav button.active { background: #3b82f6; color: #fff; }
-    .card { background: #1e293b; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-    input, select { width: 100%; padding: 10px; margin: 6px 0 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; box-sizing: border-box; }
-    .btn { width: 100%; padding: 12px; border: none; border-radius: 8px; background: #22c55e; color: #052e16; font-weight: bold; cursor: pointer; }
-    .order-item { border: 1px solid #334155; border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #0f172a; }
-    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: bold; }
-    .Pending { background: #f59e0b; color: #1f1300; }
-    .Success { background: #22c55e; color: #052e16; }
-    .Reject { background: #ef4444; color: #fff; }
-    .admin-actions { display: flex; gap: 6px; margin-top: 10px; }
-    .admin-actions button { flex: 1; padding: 6px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
-    .hidden { display: none; }
+    :root {
+      --bg: #0b0f19;
+      --card: #131b2e;
+      --card-2: #1b2540;
+      --accent: #ff5722;
+      --accent-2: #ff9800;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --success: #22c55e;
+      --warn: #f59e0b;
+      --info: #3b82f6;
+      --danger: #ef4444;
+      --border: #2a3759;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
+    header {
+      background: linear-gradient(135deg, #1a1025, #131b2e);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .header-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff; font-weight: 800; padding: 8px 12px; border-radius: 10px; letter-spacing: 1px;
+    }
+    .brand h1 { font-size: 1.2rem; }
+    .brand p { font-size: 0.78rem; color: var(--muted); }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    main { max-width: 960px; margin: 20px auto; padding: 0 16px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px; margin-bottom: 16px;
+    }
+    .card h2 { font-size: 1.1rem; margin-bottom: 12px; color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .pkg {
+      background: var(--card-2); border: 2px solid var(--border);
+      border-radius: 12px; padding: 14px; text-align: center; cursor: pointer; transition: 0.15s;
+    }
+    .pkg:hover { border-color: var(--accent-2); }
+    .pkg.selected { border-color: var(--accent); background: rgba(255,87,34,0.14); }
+    .pkg .diamonds { font-size: 1.05rem; font-weight: 700; color: #fff; }
+    .pkg .price { color: var(--accent-2); font-weight: 700; margin-top: 4px; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 6px; }
+    input, select, textarea {
+      width: 100%; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 0.95rem;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border: none; border-radius: 8px; cursor: pointer;
+      font-weight: 700; font-size: 0.9rem; color: #fff; transition: 0.15s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); width: 100%; margin-top: 14px; padding: 12px; }
+    .btn-wa { background: #16a34a; }
+    .btn-email { background: #2563eb; }
+    .btn-copy { background: #4b5563; }
+    .btn-danger { background: var(--danger); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .order-item {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px; margin-bottom: 10px;
+    }
+    .order-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+    .Pending { background: rgba(245,158,11,0.2); color: #fbbf24; }
+    .Processing { background: rgba(59,130,246,0.2); color: #60a5fa; }
+    .Completed { background: rgba(34,197,94,0.2); color: #4ade80; }
+    .Cancelled { background: rgba(239,68,68,0.2); color: #f87171; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #111827; color: #fff;
+      border: 1px solid var(--accent); padding: 10px 16px; border-radius: 8px;
+      display: none; z-index: 50; font-size: 0.88rem;
+    }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+    .stat-box .num { font-size: 1.3rem; font-weight: 800; color: var(--accent-2); }
+    .stat-box .lbl { font-size: 0.78rem; color: var(--muted); }
+    .summary-box {
+      background: #0f1626; border: 1px dashed var(--accent); border-radius: 10px;
+      padding: 14px; margin-top: 14px; display: none;
+    }
+    .summary-box pre { white-space: pre-wrap; font-size: 0.85rem; color: #e5e7eb; margin: 8px 0; }
   &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
-  &lt;div class="container"&gt;
-    &lt;h2&gt;GFD Top Up Center&lt;/h2&gt;
-    &lt;div class="nav"&gt;
-      &lt;button id="tabOrder" class="active" onclick="showTab('order')"&gt;अर्डर गर्नुहोस्&lt;/button&gt;
-      &lt;button id="tabMyOrders" onclick="showTab('myOrders')"&gt;माई अर्डर&lt;/button&gt;
-      &lt;button id="tabAdmin" onclick="showTab('admin')"&gt;एडमिन प्यानल&lt;/button&gt;
-    &lt;/div&gt;
-
-    &lt;div id="orderSection" class="card"&gt;
-      &lt;h3&gt;नयाँ अर्डर&lt;/h3&gt;
-      &lt;form id="orderForm"&gt;
-        &lt;label&gt;खेलाडीको नाम&lt;/label&gt;
-        &lt;input id="playerName" required placeholder="नाम लेख्नुहोस्" /&gt;
-        &lt;label&gt;Free Fire UID&lt;/label&gt;
-        &lt;input id="uid" required placeholder="उदाहरण: 1195516975" /&gt;
-        &lt;label&gt;प्याकेज&lt;/label&gt;
-        &lt;select id="pkg"&gt;
-          &lt;option value="Weekly Membership"&gt;Weekly Membership&lt;/option&gt;
-          &lt;option value="Monthly Membership"&gt;Monthly Membership&lt;/option&gt;
-          &lt;option value="115 Diamonds"&gt;115 Diamonds&lt;/option&gt;
-          &lt;option value="240 Diamonds"&gt;240 Diamonds&lt;/option&gt;
-        &lt;/select&gt;
-        &lt;button class="btn" type="submit"&gt;अर्डर सबमिट गर्नुहोस्&lt;/button&gt;
-      &lt;/form&gt;
-    &lt;/div&gt;
-
-    &lt;div id="myOrdersSection" class="card hidden"&gt;
-      &lt;h3&gt;माई अर्डर (Order Tracking)&lt;/h3&gt;
-      &lt;input id="searchUid" placeholder="UID वा Order ID ले खोज्नुहोस्..." oninput="renderMyOrders()" /&gt;
-      &lt;div id="myOrdersList"&gt;&lt;/div&gt;
-    &lt;/div&gt;
-
-    &lt;div id="adminSection" class="card hidden"&gt;
-      &lt;h3&gt;एडमिन प्यानल&lt;/h3&gt;
-      &lt;div id="adminLogin"&gt;
-        &lt;input id="adminPin" type="password" placeholder="एडमिन PIN (डेमो: 1234)" /&gt;
-        &lt;button class="btn" onclick="loginAdmin()"&gt;लगइन गर्नुहोस्&lt;/button&gt;
+  &lt;header&gt;
+    &lt;div class="header-inner"&gt;
+      &lt;div class="brand"&gt;
+        &lt;div class="brand-badge"&gt;GFD&lt;/div&gt;
+        &lt;div&gt;
+          &lt;h1&gt;GFD Top Up Center&lt;/h1&gt;
+          &lt;p&gt;GAME OF DEATH • छिटो र सुरक्षित Free Fire टप-अप&lt;/p&gt;
+        &lt;/div&gt;
       &lt;/div&gt;
-      &lt;div id="adminOrders" class="hidden"&gt;&lt;/div&gt;
+      &lt;nav&gt;
+        &lt;button class="tab-btn active" onclick="showTab('shop')"&gt;टप-अप गर्नुहोस्&lt;/button&gt;
+        &lt;button class="tab-btn" onclick="showTab('orders')"&gt;माई अर्डर&lt;/button&gt;
+        &lt;button class="tab-btn" onclick="showTab('admin')"&gt;एडमिन प्यानल&lt;/button&gt;
+      &lt;/nav&gt;
     &lt;/div&gt;
-  &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;!-- 1. SHOP SECTION --&gt;
+    &lt;section id="tab-shop" class="section active"&gt;
+      &lt;div class="card"&gt;
+        &lt;h2&gt;१. डाइमण्ड प्याकेज छान्नुहोस्&lt;/h2&gt;
+        &lt;div class="grid" id="packageGrid"&gt;&lt;/div&gt;
+        &lt;h2&gt;२. खेलाडीको विवरण&lt;/h2&gt;
+        &lt;form id="orderForm"&gt;
+          &lt;div class="row"&gt;
+            &lt;div&gt;
+              &lt;label for="uid"&gt;Free Fire UID *&lt;/label&gt;
+              &lt;input id="uid" type="text" placeholder="उदा. 1195516975" required /&gt;
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;label for="ign"&gt;In-Game Name&lt;/label&gt;
+              &lt;input id="ign" type="text" placeholder="उदा. GFDㅤDADDYꔪ" /&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class="row"&gt;
+            &lt;div&gt;
+              &lt;label for="phone"&gt;तपाईंको WhatsApp नम्बर *&lt;/label&gt;
+              &lt;input id="phone" type="tel" placeholder="उदा. 98XXXXXXXX" required /&gt;
+            &lt;/div&gt;
+            &lt;div&gt;
+              &lt;label for="payment"&gt;पेमेन्ट माध्यम&lt;/label&gt;
+              &lt;select id="payment"&gt;
+                &lt;option value="eSewa"&gt;eSewa&lt;/option&gt;
+                &lt;option value="Khalti"&gt;Khalti&lt;/option&gt;
+                &lt;option value="IME Pay"&gt;IME Pay&lt;/option&gt;
+                &lt;option value="Bank Transfer"&gt;Bank Transfer&lt;/option&gt;
+              &lt;/select&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;label for="txn"&gt;Transaction ID / नोट (वैकल्पिक)&lt;/label&gt;
+          &lt;input id="txn" type="text" placeholder="पेमेन्ट Transaction ID लेख्नुहोस्" /&gt;
+          &lt;button type="submit" class="btn btn-primary"&gt;अर्डर सबमिट गर्नुहोस्&lt;/button&gt;
+        &lt;/form&gt;
+
+        &lt;div id="orderSuccess" class="summary-box"&gt;
+          &lt;h3&gt;✅ अर्डर सफलतापूर्वक सुरक्षित भयो!&lt;/h3&gt;
+          &lt;pre id="successText"&gt;&lt;/pre&gt;
+          &lt;div class="actions"&gt;
+            &lt;button type="button" class="btn btn-wa" onclick="sendWhatsApp(lastOrder)"&gt;📲 WhatsApp नोटिफिकेसन&lt;/button&gt;
+            &lt;button type="button" class="btn btn-email" onclick="sendEmail(lastOrder)"&gt;📧 इमेल नोटिफिकेसन&lt;/button&gt;
+            &lt;button type="button" class="btn btn-copy" onclick="copyText(formatOrderText(lastOrder), 'अर्डर विवरण कपी भयो!')"&gt;📋 १-क्लिक कपी&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- 2. MY ORDERS SECTION --&gt;
+    &lt;section id="tab-orders" class="section"&gt;
+      &lt;div class="card"&gt;
+        &lt;h2&gt;माई अर्डर ट्रयाकिङ&lt;/h2&gt;
+        &lt;div class="row" style="margin-bottom:14px;"&gt;
+          &lt;input id="trackQuery" type="text" placeholder="Order ID वा Free Fire UID खोज्नुहोस्..." oninput="renderMyOrders()" /&gt;
+          &lt;button type="button" class="btn btn-copy" onclick="document.getElementById('trackQuery').value=''; renderMyOrders();"&gt;सबै देखाउनुहोस्&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div id="myOrdersList"&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- 3. ADMIN PANEL SECTION --&gt;
+    &lt;section id="tab-admin" class="section"&gt;
+      &lt;div id="adminLock" class="card"&gt;
+        &lt;h2&gt;एडमिन लगइन&lt;/h2&gt;
+        &lt;p style="font-size:0.85rem;color:var(--muted);margin-bottom:10px;"&gt;अर्डरको Status परिवर्तन गर्न एडमिन पासवर्ड राख्नुहोस् (डिफल्ट: &lt;b&gt;GFD2026&lt;/b&gt;)&lt;/p&gt;
+        &lt;div class="row"&gt;
+          &lt;input id="adminPass" type="password" placeholder="पासवर्ड लेख्नुहोस्" /&gt;
+          &lt;button type="button" class="btn btn-primary" style="margin-top:0;" onclick="unlockAdmin()"&gt;लगइन&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div id="adminContent" style="display:none;"&gt;
+        &lt;div class="card"&gt;
+          &lt;div class="order-head"&gt;
+            &lt;h2&gt;एडमिन प्यानल — अर्डर व्यवस्थापन&lt;/h2&gt;
+            &lt;button type="button" class="btn btn-copy btn-sm" onclick="copyFullPageCode()"&gt;📋 पूरा HTML कोड कपी&lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div class="stats" id="adminStats"&gt;&lt;/div&gt;
+          &lt;div id="adminOrdersList"&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;div id="toast" class="toast"&gt;&lt;/div&gt;
 
   &lt;script&gt;
-    const STORAGE_KEY = 'gfd_orders_v1';
-    const ADMIN_PIN = '1234';
-    const WHATSAPP_NUMBER = '9779749334402';
-    const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/devrajgautam977@gmail.com';
-    let adminUnlocked = false;
+    const ADMIN_WA = "9779749334402";
+    const ADMIN_EMAIL = "devrajgautam390@gmail.com";
+    const ADMIN_PASSWORD = "GFD2026";
+    const STORAGE_KEY = "gfd_topup_orders_v1";
+
+    const PACKAGES = [
+      { id: "p1", name: "25 Diamonds", price: 35 },
+      { id: "p2", name: "100 Diamonds", price: 120 },
+      { id: "p3", name: "310 Diamonds", price: 350 },
+      { id: "p4", name: "520 Diamonds", price: 580 },
+      { id: "p5", name: "1060 Diamonds", price: 1150 },
+      { id: "p6", name: "Weekly Membership", price: 240 },
+      { id: "p7", name: "Monthly Membership", price: 1100 }
+    ];
+
+    let selectedPkg = PACKAGES[1];
+    let lastOrder = null;
 
     function getOrders() {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+      catch { return []; }
     }
-    function saveOrders(orders) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
-    }
-    function statusLabel(status) {
-      if (status === 'Success') return 'सक्सेस';
-      if (status === 'Reject') return 'रिजेक्ट';
-      return 'पेन्डिङ';
-    }
-    function showTab(tab) {
-      ['order', 'myOrders', 'admin'].forEach(t =&gt; {
-        document.getElementById(t + 'Section').classList.toggle('hidden', t !== tab);
-      });
-      document.getElementById('tabOrder').classList.toggle('active', tab === 'order');
-      document.getElementById('tabMyOrders').classList.toggle('active', tab === 'myOrders');
-      document.getElementById('tabAdmin').classList.toggle('active', tab === 'admin');
-      if (tab === 'myOrders') renderMyOrders();
-      if (tab === 'admin' &amp;&amp; adminUnlocked) renderAdminOrders();
+    function saveOrders(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() =&gt; t.style.display = "none", 2600);
     }
 
-    document.getElementById('orderForm').addEventListener('submit', async (e) =&gt; {
+    function showTab(tab) {
+      document.querySelectorAll(".section").forEach(s =&gt; s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b =&gt; b.classList.remove("active"));
+      document.getElementById("tab-" + tab).classList.add("active");
+      event.target.classList.add("active");
+      if (tab === "orders") renderMyOrders();
+      if (tab === "admin") renderAdminOrders();
+    }
+
+    function renderPackages() {
+      const grid = document.getElementById("packageGrid");
+      grid.innerHTML = PACKAGES.map(p =&gt; `
+        &lt;div class="pkg ${p.id === selectedPkg.id ? 'selected' : ''}" onclick="selectPkg('${p.id}')"&gt;
+          &lt;div class="diamonds"&gt;💎 ${p.name}&lt;/div&gt;
+          &lt;div class="price"&gt;रु. ${p.price}&lt;/div&gt;
+        &lt;/div&gt;
+      `).join("");
+    }
+    function selectPkg(id) {
+      selectedPkg = PACKAGES.find(p =&gt; p.id === id) || PACKAGES[0];
+      renderPackages();
+    }
+
+    function formatOrderText(o) {
+      return [
+        "🔥 GFD Top Up Center — नयाँ अर्डर",
+        "Order ID: " + o.id,
+        "प्याकेज: " + o.packageName + " (रु. " + o.price + ")",
+        "UID: " + o.uid,
+        "IGN: " + (o.ign || "-"),
+        "WhatsApp: " + o.phone,
+        "पेमेन्ट: " + o.payment + (o.txn ? " (Txn: " + o.txn + ")" : ""),
+        "Status: " + o.status,
+        "समय: " + o.createdAt
+      ].join("\n");
+    }
+
+    function sendWhatsApp(o) {
+      if (!o) return;
+      const url = "https://wa.me/" + ADMIN_WA + "?text=" + encodeURIComponent(formatOrderText(o));
+      window.open(url, "_blank");
+    }
+
+    function sendEmail(o) {
+      if (!o) return;
+      const subject = "GFD Top Up Order: " + o.id + " (" + o.packageName + ")";
+      const url = "mailto:" + ADMIN_EMAIL + "?subject=" + encodeURIComponent(subject) + "&amp;body=" + encodeURIComponent(formatOrderText(o));
+      window.location.href = url;
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard &amp;&amp; window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() =&gt; showToast(successMsg)).catch(() =&gt; fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(successMsg); }
+      catch { showToast("कपी गर्न सकिएन"); }
+      document.body.removeChild(ta);
+    }
+    function copyFullPageCode() {
+      copyText("&lt;!DOCTYPE html&gt;\n" + document.documentElement.outerHTML, "पूरा HTML कोड कपी भयो!");
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", (e) =&gt; {
       e.preventDefault();
       const order = {
-        id: 'GFD-' + Date.now().toString().slice(-6),
-        name: document.getElementById('playerName').value.trim(),
-        uid: document.getElementById('uid').value.trim(),
-        pkg: document.getElementById('pkg').value,
-        status: 'Pending',
-        time: new Date().toLocaleString()
+        id: "GFD-" + Math.floor(100000 + Math.random() * 900000),
+        packageName: selectedPkg.name,
+        price: selectedPkg.price,
+        uid: document.getElementById("uid").value.trim(),
+        ign: document.getElementById("ign").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        payment: document.getElementById("payment").value,
+        txn: document.getElementById("txn").value.trim(),
+        status: "Pending",
+        createdAt: new Date().toLocaleString("ne-NP")
       };
       const orders = getOrders();
       orders.unshift(order);
       saveOrders(orders);
-
-      try {
-        await fetch(EMAIL_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            _subject: 'New Order: ' + order.id,
-            OrderID: order.id,
-            Name: order.name,
-            UID: order.uid,
-            Package: order.pkg,
-            Status: 'Pending'
-          })
-        });
-      } catch (err) {}
-
-      const msg = encodeURIComponent(
-        'New Order: ' + order.id + '\nName: ' + order.name + '\nUID: ' + order.uid + '\nPackage: ' + order.pkg
-      );
-      window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + msg, '_blank');
+      lastOrder = order;
+      document.getElementById("successText").textContent = formatOrderText(order);
+      document.getElementById("orderSuccess").style.display = "block";
+      showToast("अर्डर सुरक्षित भयो: " + order.id);
       e.target.reset();
-      showTab('myOrders');
     });
 
     function renderMyOrders() {
-      const q = document.getElementById('searchUid').value.trim().toLowerCase();
-      const list = document.getElementById('myOrdersList');
+      const q = (document.getElementById("trackQuery").value || "").trim().toLowerCase();
       const orders = getOrders().filter(o =&gt;
-        !q || o.uid.toLowerCase().includes(q) || o.id.toLowerCase().includes(q)
+        !q || o.id.toLowerCase().includes(q) || o.uid.toLowerCase().includes(q) || o.phone.toLowerCase().includes(q)
       );
-      list.innerHTML = orders.length ? orders.map(o =&gt;
-        '&lt;div class="order-item"&gt;' +
-          '&lt;strong&gt;' + o.id + '&lt;/strong&gt; — ' + o.pkg + '&lt;br&gt;' +
-          'UID: ' + o.uid + ' | ' + o.name + '&lt;br&gt;' +
-          '&lt;small&gt;' + o.time + '&lt;/small&gt;&lt;br&gt;' +
-          '&lt;span class="badge ' + o.status + '"&gt;' + statusLabel(o.status) + '&lt;/span&gt;' +
-        '&lt;/div&gt;'
-      ).join('') : '&lt;p&gt;कुनै अर्डर भेटिएन।&lt;/p&gt;';
+      const wrap = document.getElementById("myOrdersList");
+      if (!orders.length) {
+        wrap.innerHTML = '&lt;p style="color:var(--muted);"&gt;कुनै अर्डर भेटिएन।&lt;/p&gt;';
+        return;
+      }
+      wrap.innerHTML = orders.map(o =&gt; `
+        &lt;div class="order-item"&gt;
+          &lt;div class="order-head"&gt;
+            &lt;strong&gt;${o.id} — ${o.packageName} (रु. ${o.price})&lt;/strong&gt;
+            &lt;span class="badge ${o.status}"&gt;${o.status}&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div style="font-size:0.85rem;color:var(--muted);"&gt;
+            UID: ${o.uid} • IGN: ${o.ign || "-"} • पेमेन्ट: ${o.payment} • ${o.createdAt}
+          &lt;/div&gt;
+          &lt;div class="actions"&gt;
+            &lt;button type="button" class="btn btn-copy btn-sm" onclick="copyText('${o.id}', 'Order ID कपी भयो!')"&gt;📋 ID कपी&lt;/button&gt;
+            &lt;button type="button" class="btn btn-wa btn-sm" onclick='sendWhatsApp(${JSON.stringify(o)})'&gt;📲 WhatsApp&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      `).join("");
     }
 
-    function loginAdmin() {
-      if (document.getElementById('adminPin').value === ADMIN_PIN) {
-        adminUnlocked = true;
-        document.getElementById('adminLogin').classList.add('hidden');
-        document.getElementById('adminOrders').classList.remove('hidden');
+    function unlockAdmin() {
+      if (document.getElementById("adminPass").value === ADMIN_PASSWORD) {
+        document.getElementById("adminLock").style.display = "none";
+        document.getElementById("adminContent").style.display = "block";
         renderAdminOrders();
+        showToast("एडमिन प्यानल खुल्यो!");
       } else {
-        alert('गलत PIN!');
+        showToast("गलत पासवर्ड!");
       }
     }
 
@@ -163,24 +382,53 @@
       const orders = getOrders().map(o =&gt; o.id === id ? { ...o, status: newStatus } : o);
       saveOrders(orders);
       renderAdminOrders();
-      renderMyOrders();
+      showToast(id + " को Status " + newStatus + " भयो!");
+    }
+
+    function deleteOrder(id) {
+      const orders = getOrders().filter(o =&gt; o.id !== id);
+      saveOrders(orders);
+      renderAdminOrders();
+      showToast(id + " हटाइयो");
     }
 
     function renderAdminOrders() {
-      const box = document.getElementById('adminOrders');
+      if (document.getElementById("adminContent").style.display === "none") return;
       const orders = getOrders();
-      box.innerHTML = orders.length ? orders.map(o =&gt;
-        '&lt;div class="order-item"&gt;' +
-          '&lt;strong&gt;' + o.id + '&lt;/strong&gt; — ' + o.pkg + ' (' + o.uid + ')&lt;br&gt;' +
-          'वर्तमान स्टेटस: &lt;span class="badge ' + o.status + '"&gt;' + statusLabel(o.status) + '&lt;/span&gt;' +
-          '&lt;div class="admin-actions"&gt;' +
-            '&lt;button class="Pending" onclick="updateStatus(\'' + o.id + '\', \'Pending\')"&gt;पेन्डिङ&lt;/button&gt;' +
-            '&lt;button class="Success" onclick="updateStatus(\'' + o.id + '\', \'Success\')"&gt;सक्सेस&lt;/button&gt;' +
-            '&lt;button class="Reject" onclick="updateStatus(\'' + o.id + '\', \'Reject\')"&gt;रिजेक्ट&lt;/button&gt;' +
-          '&lt;/div&gt;' +
-        '&lt;/div&gt;'
-      ).join('') : '&lt;p&gt;कुनै अर्डर छैन।&lt;/p&gt;';
+      const totalRev = orders.filter(o =&gt; o.status === "Completed").reduce((s, o) =&gt; s + Number(o.price || 0), 0);
+      const pendingCount = orders.filter(o =&gt; o.status === "Pending").length;
+      document.getElementById("adminStats").innerHTML = `
+        &lt;div class="stat-box"&gt;&lt;div class="num"&gt;${orders.length}&lt;/div&gt;&lt;div class="lbl"&gt;कुल अर्डर&lt;/div&gt;&lt;/div&gt;
+        &lt;div class="stat-box"&gt;&lt;div class="num"&gt;${pendingCount}&lt;/div&gt;&lt;div class="lbl"&gt;Pending&lt;/div&gt;&lt;/div&gt;
+        &lt;div class="stat-box"&gt;&lt;div class="num"&gt;रु. ${totalRev}&lt;/div&gt;&lt;div class="lbl"&gt;Completed आम्दानी&lt;/div&gt;&lt;/div&gt;
+      `;
+      const wrap = document.getElementById("adminOrdersList");
+      if (!orders.length) {
+        wrap.innerHTML = '&lt;p style="color:var(--muted);"&gt;अहिले कुनै अर्डर छैन।&lt;/p&gt;';
+        return;
+      }
+      wrap.innerHTML = orders.map(o =&gt; `
+        &lt;div class="order-item"&gt;
+          &lt;div class="order-head"&gt;
+            &lt;strong&gt;${o.id} — ${o.packageName} (रु. ${o.price})&lt;/strong&gt;
+            &lt;span class="badge ${o.status}"&gt;${o.status}&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div style="font-size:0.85rem;color:var(--muted);margin-bottom:8px;"&gt;
+            UID: ${o.uid} | IGN: ${o.ign || "-"} | WA: ${o.phone} | ${o.payment} ${o.txn ? "(" + o.txn + ")" : ""}
+          &lt;/div&gt;
+          &lt;div class="actions" style="align-items:center;"&gt;
+            &lt;select style="width:auto;padding:6px 10px;" onchange="updateStatus('${o.id}', this.value)"&gt;
+              ${["Pending", "Processing", "Completed", "Cancelled"].map(st =&gt; `&lt;option value="${st}" ${o.status === st ? "selected" : ""}&gt;${st}&lt;/option&gt;`).join("")}
+            &lt;/select&gt;
+            &lt;button type="button" class="btn btn-copy btn-sm" onclick='copyText(formatOrderText(${JSON.stringify(o)}), "अर्डर कपी भयो!")'&gt;📋 कपी&lt;/button&gt;
+            &lt;button type="button" class="btn btn-wa btn-sm" onclick='sendWhatsApp(${JSON.stringify(o)})'&gt;📲 WhatsApp&lt;/button&gt;
+            &lt;button type="button" class="btn btn-danger btn-sm" onclick="deleteOrder('${o.id}')"&gt;हटाउनुहोस्&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      `).join("");
     }
+
+    renderPackages();
   &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;
