@@ -341,8 +341,7 @@
       const code = document.documentElement.outerHTML;
       const fb = document.getElementById("codeCopyFeedback");
       try {
-        await navigator.clipboard.writeText(code);
-        fb.textContent = "✅ पूरै कोड कपि भयो!";
+        await navigator.clipboard.writeText(code)
         setTimeout(() => { fb.textContent = ""; }, 3000);
       } catch(e) {
         fb.textContent = "❌ कपि गर्न सकिएन।";
